@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Conditions } from "./_components/Conditions";
-import { ContactCta } from "./_components/ContactCta";
-import { ExtrasList } from "./_components/ExtrasList";
-import { PlanCards, type Plan } from "./_components/PlanCards";
-import { ServicesIntro } from "./_components/ServicesIntro";
-import type { ShowcaseProps } from "./_components/Showcase";
-import { Works } from "./_components/Works";
+import { Conditions } from "@/app/_components/Conditions";
+import { ContactCta } from "@/app/_components/ContactCta";
+import { ExtrasList } from "@/app/_components/ExtrasList";
+import { PlanCards, type Plan } from "@/app/_components/PlanCards";
+import { ServicesIntro } from "@/app/_components/ServicesIntro";
+import type { ShowcaseProps } from "@/app/_components/Showcase";
+import { Works } from "@/app/_components/Works";
 
 export const metadata: Metadata = {
 	title: "Servicios y tarifas — PASAJERO STUDIO",

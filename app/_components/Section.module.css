@@ -1,6 +1,7 @@
 /*
-  Shared chrome for the /servicios sections: vertical rhythm and the
-  h2 + lead header. Components combine these classes with their own module.
+  Shared chrome for content sections (e.g. the /servicios page): vertical
+  rhythm and the h2 + lead header. Components combine these classes with
+  their own module.
 */
 
 /* Half of --space-section on each side, so adjacent sections end up a full

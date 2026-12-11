@@ -5,7 +5,7 @@ import { clsx } from "clsx";
 import {
 	YouTubeEmbed,
 	type YouTubeVideo,
-} from "@/app/_components/YouTubeEmbed";
+} from "./YouTubeEmbed";
 import {
 	childrenOf,
 	motion,
