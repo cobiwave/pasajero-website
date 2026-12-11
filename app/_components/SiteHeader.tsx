@@ -18,7 +18,7 @@ import styles from "./SiteHeader.module.css";
   ("Obra" for original work, "Tienda" for the shop), so the nav never links
   to a 404.
 */
-const navLinks = [{ href: "/studio", label: "Studio" }] as const;
+const navLinks = [{ href: "/estudio", label: "Estudio" }] as const;
 
 /*
   Site-wide header, rendered once in the root layout. On the home page it

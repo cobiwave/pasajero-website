@@ -8,7 +8,7 @@ import type { ShowcaseProps } from "@/app/_components/Showcase";
 import { Works } from "@/app/_components/Works";
 
 export const metadata: Metadata = {
-	title: "Servicios y tarifas — PASAJERO STUDIO",
+	title: "Estudio — PASAJERO STUDIO",
 	description:
 		"Edición, videos musicales y rodajes para marcas y artistas del mundo surf, skate, arte y música.",
 };
@@ -83,7 +83,7 @@ const showcases: ShowcaseProps[] = [
 	},
 ];
 
-export default function ServiciosPage() {
+export default function EstudioPage() {
 	return (
 		<main>
 			<ServicesIntro />

@@ -35,10 +35,10 @@ export function ServicesIntro() {
 			data-reveal
 			ref={containerRef}
 			className={clsx("container", section.section, styles.intro)}
-			aria-labelledby="servicios-title"
+			aria-labelledby="estudio-title"
 		>
-			<h1 ref={titleRef} id="servicios-title" className={styles.title}>
-				Servicios
+			<h1 ref={titleRef} id="estudio-title" className={styles.title}>
+				Estudio
 			</h1>
 
 			<p ref={summaryRef} className={styles.summary}>
