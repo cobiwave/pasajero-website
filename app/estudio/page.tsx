@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const oneOffProjects: Plan[] = [
 	{
-		name: "Edición de video part / edit",
+		name: "Edición de video",
 		price: "200",
 		includes: [
 			"Edición de hasta 4 min con tus clips",
@@ -72,7 +72,7 @@ const showcases: ShowcaseProps[] = [
 	{
 		heading: "Video part",
 		description:
-			"Leoylan llegó con 18 minutos de clips en bruto y se fue con un part listo para publicar: selección, música, intro y créditos. Como extra, 3 reels verticales para redes.",
+			"Un bodyboarder llegó con 18 minutos de clips en bruto y se fue con un part listo para publicar: selección, música, intro y créditos. Como extra, 3 reels verticales para redes.",
 		videos: [
 			{ id: "8PNkJbSEhr4", title: "Leoylan Montesinos | PASAJERO | BODYBOARD" },
 		],
@@ -91,10 +91,7 @@ export default function EstudioPage() {
 		<main>
 			<ServicesIntro />
 			<Works showcases={showcases} />
-			<PlanCards
-				heading="Proyectos únicos"
-				plans={oneOffProjects}
-			/>
+			<PlanCards heading="Proyectos únicos" plans={oneOffProjects} />
 			<ExtrasList />
 			<Conditions />
 			<ContactCta />
