@@ -24,6 +24,7 @@ const oneOffProjects: Plan[] = [
 	},
 	{
 		name: "Media jornada de rodaje",
+		pricePrefix: "Desde",
 		price: "150",
 		includes: [
 			"Hasta 4 h con cámara Sony FX30",
@@ -33,11 +34,13 @@ const oneOffProjects: Plan[] = [
 	},
 	{
 		name: "Jornada completa de rodaje",
+		pricePrefix: "Desde",
 		price: "280",
 		includes: ["Hasta 8 h", "Material en bruto"],
 	},
 	{
 		name: "Video musical",
+		pricePrefix: "Desde",
 		price: "500",
 		includes: [
 			"Media jornada de rodaje (hasta 4 h)",
@@ -91,7 +94,6 @@ export default function EstudioPage() {
 			<PlanCards
 				heading="Proyectos únicos"
 				plans={oneOffProjects}
-				pricePrefix="Desde"
 			/>
 			<ExtrasList />
 			<Conditions />

@@ -16,6 +16,8 @@ export type Plan = {
 	name: string;
 	/** Amount in USD, already formatted for display (e.g. "1.000"). */
 	price: string;
+	/** Shown before the currency, e.g. "Desde". Omit for a fixed price. */
+	pricePrefix?: string;
 	includes: string[];
 };
 
@@ -23,16 +25,9 @@ type PlanCardsProps = {
 	heading: string;
 	intro?: string;
 	plans: Plan[];
-	/** Shown before the currency, e.g. "Desde". */
-	pricePrefix?: string;
 };
 
-export function PlanCards({
-	heading,
-	intro,
-	plans,
-	pricePrefix,
-}: PlanCardsProps) {
+export function PlanCards({ heading, intro, plans }: PlanCardsProps) {
 	const headingId = useId();
 	const containerRef = useRef<HTMLElement>(null);
 	const headingRef = useRef<HTMLHeadingElement>(null);
@@ -81,7 +76,7 @@ export function PlanCards({
 
 						<p className={styles.price}>
 							<span className={styles.meta}>
-								{pricePrefix && `${pricePrefix} `}USD{" "}
+								{plan.pricePrefix && `${plan.pricePrefix} `}USD{" "}
 							</span>
 							<span className={styles.amount}>{plan.price}</span>
 						</p>
