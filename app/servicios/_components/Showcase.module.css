@@ -1,7 +1,7 @@
 /*
-  Mobile:  videos, then text, all full width.
-  Tablet:  videos side by side across the row, text below (1 / span 6).
-  Desktop: two columns sharing row 1, videos stacked on one side.
+  Mobile:  video, then text, all full width.
+  Tablet:  video across the row, text below (1 / span 6).
+  Desktop: two columns sharing row 1, video on one side.
   .inverted only swaps grid-column; the DOM order never changes.
 */
 .showcase {
@@ -19,15 +19,6 @@
 
 .video {
 	grid-column: 1 / -1;
-
-	@media (width >= 48em) {
-		grid-column: span 4;
-	}
-
-	/* Back to stacked inside the 6-column side. */
-	@media (width >= 75em) {
-		grid-column: 1 / -1;
-	}
 }
 
 .text {

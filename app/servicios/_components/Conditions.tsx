@@ -13,7 +13,7 @@ import section from "./Section.module.css";
 import styles from "./Conditions.module.css";
 
 const conditions: string[] = [
-	"50 % de anticipo para reservar la fecha o empezar el mes; el resto contra entrega.",
+	"50 % de anticipo para reservar la fecha; el resto contra entrega.",
 	"Cada pieza incluye 2 rondas de cambios. Las rondas extra se cobran aparte.",
 	"Entrega de reels en un plazo de 5 días hábiles desde la grabación o desde la recepción del material.",
 	"La música se usa con licencia libre de derechos o la provee el cliente.",

@@ -2,7 +2,10 @@
 
 import { useId, useRef } from "react";
 import { clsx } from "clsx";
-import { YouTubeEmbed, type YouTubeVideo } from "@/app/_components/YouTubeEmbed";
+import {
+	YouTubeEmbed,
+	type YouTubeVideo,
+} from "@/app/_components/YouTubeEmbed";
 import {
 	childrenOf,
 	motion,
@@ -14,19 +17,18 @@ import styles from "./Showcase.module.css";
 export type ShowcaseProps = {
 	heading: string;
 	description: string;
-	/** Exactly two videos. */
-	videos: [YouTubeVideo, YouTubeVideo];
+	videos: [YouTubeVideo];
 	testimonial: { quote: string; author: string; role?: string };
-	/** Desktop: videos on the right, text on the left. Default false. */
+	/** Desktop: video on the right, text on the left. Default false. */
 	inverted?: boolean;
 	/** Heading level for `heading`, to fit the surrounding outline. */
 	headingLevel?: "h2" | "h3";
 };
 
 /**
- * Two-column work sample: videos on one side, description + testimonial on
+ * Two-column work sample: video on one side, description + testimonial on
  * the other. `inverted` only swaps the grid columns, so the DOM, reading and
- * tab order stay the same (videos, then text) in both variants.
+ * tab order stay the same (video, then text) in both variants.
  */
 export function Showcase({
 	heading,
@@ -54,7 +56,11 @@ export function Showcase({
 		<section
 			data-reveal
 			ref={containerRef}
-			className={clsx("container", styles.showcase, inverted && styles.inverted)}
+			className={clsx(
+				"container",
+				styles.showcase,
+				inverted && styles.inverted,
+			)}
 			aria-labelledby={headingId}
 		>
 			<div ref={videosRef} className={clsx("subgrid", styles.videos)}>

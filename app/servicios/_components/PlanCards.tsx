@@ -25,8 +25,6 @@ type PlanCardsProps = {
 	plans: Plan[];
 	/** Shown before the currency, e.g. "Desde". */
 	pricePrefix?: string;
-	/** Shown after the amount, e.g. "por mes". */
-	priceSuffix?: string;
 };
 
 export function PlanCards({
@@ -34,7 +32,6 @@ export function PlanCards({
 	intro,
 	plans,
 	pricePrefix,
-	priceSuffix,
 }: PlanCardsProps) {
 	const headingId = useId();
 	const containerRef = useRef<HTMLElement>(null);
@@ -87,9 +84,6 @@ export function PlanCards({
 								{pricePrefix && `${pricePrefix} `}USD{" "}
 							</span>
 							<span className={styles.amount}>{plan.price}</span>
-							{priceSuffix && (
-								<span className={styles.meta}> {priceSuffix}</span>
-							)}
 						</p>
 
 						<ul className={styles.includes}>
