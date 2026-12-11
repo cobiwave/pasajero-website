@@ -85,15 +85,14 @@ const showcases: ShowcaseProps[] = [
 
 export default function ServiciosPage() {
 	return (
-		// The site is lang="en"; this page is in Spanish.
-		<main lang="es">
+		<main>
 			<ServicesIntro />
+			<Works showcases={showcases} />
 			<PlanCards
 				heading="Proyectos únicos"
 				plans={oneOffProjects}
 				pricePrefix="Desde"
 			/>
-			<Works showcases={showcases} />
 			<ExtrasList />
 			<Conditions />
 			<ContactCta />
