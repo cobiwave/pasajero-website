@@ -38,13 +38,12 @@ export function ServicesIntro() {
 			aria-labelledby="servicios-title"
 		>
 			<h1 ref={titleRef} id="servicios-title" className={styles.title}>
-				Servicios y tarifas
+				Servicios
 			</h1>
 
 			<p ref={summaryRef} className={styles.summary}>
 				Producción y edición audiovisual para marcas, artistas y proyectos del
-				mundo surf, outdoor y lifestyle. Precios en USD, válidos a diciembre
-				2026.
+				mundo surf, skate, arte y música.
 			</p>
 		</section>
 	);

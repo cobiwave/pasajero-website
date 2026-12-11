@@ -10,7 +10,7 @@ import { Works } from "@/app/_components/Works";
 export const metadata: Metadata = {
 	title: "Servicios y tarifas — PASAJERO STUDIO",
 	description:
-		"Edición, videos musicales y rodajes para marcas y artistas del mundo surf, outdoor y lifestyle. Proyectos con precio cerrado en USD.",
+		"Edición, videos musicales y rodajes para marcas y artistas del mundo surf, skate, arte y música.",
 };
 
 const oneOffProjects: Plan[] = [
@@ -20,15 +20,6 @@ const oneOffProjects: Plan[] = [
 		includes: [
 			"Edición de hasta 4 min con tus clips",
 			"Música, intro y créditos",
-		],
-	},
-	{
-		name: "Video musical",
-		price: "500",
-		includes: [
-			"Media jornada de rodaje (hasta 4 h)",
-			"Edición completa y colorización",
-			"1 versión vertical para redes",
 		],
 	},
 	{
@@ -45,29 +36,46 @@ const oneOffProjects: Plan[] = [
 		price: "280",
 		includes: ["Hasta 8 h", "Material en bruto"],
 	},
+	{
+		name: "Video musical",
+		price: "500",
+		includes: [
+			"Media jornada de rodaje (hasta 4 h)",
+			"Edición completa y colorización",
+			"1 versión vertical para redes",
+		],
+	},
 ];
 
 const showcases: ShowcaseProps[] = [
 	{
 		heading: "Video musical",
-		description: "Rodaje en Sony FX30 en log, edición completa y colorización.",
-		videos: [{ id: "O7Vcb10u-7M", title: "TIEMPO" }],
-		testimonial: {
-			quote: "Texto de ejemplo para el testimonio del artista sobre el video.",
-			author: "Ronald Méndez",
-			role: "músico y compositor",
-		},
-	},
-	{
-		heading: "Surf film",
 		description:
-			"Edición completa a partir del material del cliente: música, intro, créditos y 3 reels para redes.",
+			"Un plano secuencia de 9 minutos, sin un solo corte: un EP de 3 canciones en una sola toma. Rodaje en Sony FX30 en log, edición y colorización.",
 		videos: [
-			{ id: "8PNkJbSEhr4", title: "Video part de bodyboard (placeholder)" },
+			{
+				id: "O7Vcb10u-7M",
+				title:
+					"TIEMPO por NERO BARUTA | Antes de que vayas - El Tiempo que no estás - Ni terminamos ese vino",
+			},
 		],
 		testimonial: {
 			quote:
-				"Texto de ejemplo para el testimonio del cliente sobre el video part.",
+				"Fue increíble cómo pude ver que llevamos una idea poco convencional a una versión final que representa perfectamente la música.",
+			author: "Ronald Méndez",
+			role: "músico y líder de Nero Baruta",
+		},
+	},
+	{
+		heading: "Video part",
+		description:
+			"Leoylan llegó con 18 minutos de clips en bruto y se fue con un part listo para publicar: selección, música, intro y créditos. Como extra, 3 reels verticales para redes.",
+		videos: [
+			{ id: "8PNkJbSEhr4", title: "Leoylan Montesinos | PASAJERO | BODYBOARD" },
+		],
+		testimonial: {
+			quote:
+				"Tenía un montón de clips que nunca iba a editar. Se los pasé tal cual y me devolvieron un part que de verdad se siente mío.",
 			author: "Leoylan Montesinos",
 			role: "bodyboarder",
 		},

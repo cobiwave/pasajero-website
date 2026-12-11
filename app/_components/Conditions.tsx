@@ -17,7 +17,7 @@ const conditions: string[] = [
 	"Cada pieza incluye 2 rondas de cambios. Las rondas extra se cobran aparte.",
 	"Entrega de reels en un plazo de 5 días hábiles desde la grabación o desde la recepción del material.",
 	"La música se usa con licencia libre de derechos o la provee el cliente.",
-	"PASAJERO STUDIO puede mostrar los trabajos en su portfolio, salvo que se acuerde lo contrario.",
+	"PASAJERO STUDIO puede mostrar los trabajos en su portafolio, salvo que se acuerde lo contrario.",
 	"Pagos en USD o en pesos al tipo de cambio del día del pago.",
 ];
 
