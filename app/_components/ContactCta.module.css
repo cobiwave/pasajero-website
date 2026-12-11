@@ -7,8 +7,21 @@
 	word-spacing: 0.08em;
 }
 
+/* Stacked on mobile and tablet, in a row on desktop. WhatsApp goes first,
+   as the main channel for enquiries. */
 .cta {
 	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--grid-gutter);
+
+	@media (width >= 75em) {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: calc(var(--grid-gutter) * 2);
+	}
 }
 
 /* Icon + handle. Inline grid so the focus ring hugs the link, not the row. */
