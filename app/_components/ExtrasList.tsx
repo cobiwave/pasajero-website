@@ -19,13 +19,8 @@ const extras: Extra[] = [
 		concept: "Reel adicional (editado a partir de material existente)",
 		price: "USD 40",
 	},
-	{ concept: "Pack de 10 fotos editadas", price: "USD 60" },
+	{ concept: "Pack de 10 fotos editadas", price: "USD 30" },
 	{ concept: "Ronda de cambios adicional", price: "USD 20" },
-	{
-		concept:
-			"Versiones para anuncios (formatos 4:5 y 1:1 o hooks alternativos)",
-		price: "USD 30 por pieza",
-	},
 	{ concept: "Entrega urgente (menos de 72 h)", price: "+30 %" },
 	{ concept: "Traslado fuera de CABA", price: "A cotizar" },
 ];
