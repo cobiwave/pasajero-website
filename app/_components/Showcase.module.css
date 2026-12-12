@@ -1,0 +1,98 @@
+/*
+  Mobile:  video, then text, all full width.
+  Tablet:  video across the row, text below (1 / span 6).
+  Desktop: two columns sharing row 1, video on one side.
+  .inverted only swaps grid-column; the DOM order never changes.
+*/
+.showcase {
+	row-gap: calc(var(--grid-gutter) * 2);
+}
+
+.videos {
+	row-gap: var(--grid-gutter);
+
+	@media (width >= 75em) {
+		grid-column: 1 / span 6;
+		grid-row: 1;
+	}
+}
+
+.video {
+	grid-column: 1 / -1;
+}
+
+.text {
+	row-gap: var(--grid-gutter);
+	align-content: start;
+
+	& > * {
+		grid-column: 1 / -1;
+	}
+
+	@media (width >= 48em) {
+		grid-column: 1 / span 6;
+	}
+
+	@media (width >= 75em) {
+		grid-column: 7 / span 6;
+		grid-row: 1;
+		align-self: center;
+	}
+}
+
+.inverted {
+	& .videos {
+		@media (width >= 75em) {
+			grid-column: 7 / span 6;
+		}
+	}
+
+	& .text {
+		@media (width >= 48em) {
+			grid-column: 3 / -1;
+		}
+
+		@media (width >= 75em) {
+			grid-column: 1 / span 6;
+		}
+	}
+}
+
+.heading {
+	font-size: var(--fs-lead);
+	font-weight: 500;
+	line-height: var(--lh-snug);
+}
+
+.description {
+	font-size: var(--fs-body);
+	line-height: var(--lh-body);
+}
+
+.testimonial {
+	display: grid;
+	row-gap: calc(var(--grid-gutter) / 2);
+	/* Extra room above, on top of the row gap, to set the quote apart. */
+	margin-block-start: var(--grid-gutter);
+	padding-block-start: var(--grid-gutter);
+	border-block-start: 1px solid var(--color-line);
+}
+
+.quote {
+	font-size: var(--fs-lead);
+	line-height: var(--lh-snug);
+	quotes: "“" "”";
+
+	& p::before {
+		content: open-quote;
+	}
+
+	& p::after {
+		content: close-quote;
+	}
+}
+
+.caption {
+	font-size: var(--fs-caption);
+	color: var(--color-muted);
+}

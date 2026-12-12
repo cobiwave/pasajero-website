@@ -1,0 +1,14 @@
+/* 1 column on mobile, 2 on tablet, 3 on desktop. */
+.list {
+	row-gap: calc(var(--grid-gutter) * 2);
+}
+
+.item {
+	grid-column: 1 / -1;
+	padding-block-start: var(--grid-gutter);
+	border-block-start: 1px solid var(--color-line);
+
+	@media (width >= 48em) {
+		grid-column: span 4;
+	}
+}

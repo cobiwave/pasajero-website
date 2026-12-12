@@ -1,0 +1,122 @@
+/*
+  Site header: wordmark · nav · socials.
+  Mobile: two rows (wordmark + socials, then nav). Tablet and up: one row.
+  Its height is --header-height (globals.css), so the Hero can leave room for
+  it when the header floats over the video.
+*/
+.header {
+	position: relative;
+	z-index: 10;
+}
+
+/* Home: floats over the Hero video. */
+.overlay {
+	position: absolute;
+	inset: 0 0 auto;
+	color: var(--color-on-media);
+}
+
+.inner {
+	min-height: var(--header-height);
+	align-content: center;
+	row-gap: 0.8rem;
+}
+
+.name {
+	grid-column: 1 / -2;
+	grid-row: 1;
+	align-self: center;
+	justify-self: start;
+	font-family: var(--font-stretch-pro), var(--font-sans);
+	font-size: var(--fs-lead);
+	/* Stretch Pro is already extended; extra tracking makes it fall apart. */
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+
+	@media (width >= 48em) {
+		grid-column: 1 / span 3;
+	}
+
+	@media (width >= 75em) {
+		grid-column: 1 / span 4;
+	}
+}
+
+.nav {
+	grid-column: 1 / -1;
+	grid-row: 2;
+	align-self: center;
+
+	@media (width >= 48em) {
+		grid-column: 5 / -2;
+		grid-row: 1;
+	}
+
+	/* Desktop: lines up with the Hero intro (column 9). */
+	@media (width >= 75em) {
+		grid-column: 9 / -2;
+	}
+}
+
+/* Block-level so the reveal's translate applies. */
+.nameText {
+	display: block;
+}
+
+.navList {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 2.4rem;
+}
+
+.name,
+.navLink,
+.social {
+	transition: opacity 0.2s ease;
+
+	&:hover {
+		opacity: 0.7;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+.navLink {
+	font-size: var(--fs-body);
+	text-underline-offset: 0.3em;
+	text-decoration-thickness: 1px;
+
+	&[aria-current="page"] {
+		text-decoration-line: underline;
+	}
+}
+
+/* Top-right, vertically centered on the wordmark. Sized off --fs-lead so it
+   scales with PASAJERO at every breakpoint. */
+.socials {
+	grid-column: -2 / -1;
+	grid-row: 1;
+	align-self: center;
+	justify-self: end;
+	display: flex;
+	/* Equal to 2× the link padding, so the enlarged hit areas don't overlap. */
+	gap: 2rem;
+}
+
+.social {
+	display: grid;
+	/* Padding grows the hit area to ~44px; the negative margin cancels it out
+	   so the icon still sits flush with the grid edge. */
+	padding: 1rem;
+	margin: -1rem;
+	font-size: var(--fs-lead);
+	color: inherit;
+
+	& svg {
+		width: 1em;
+		height: 1em;
+	}
+}

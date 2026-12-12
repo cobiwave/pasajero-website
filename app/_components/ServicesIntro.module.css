@@ -1,0 +1,26 @@
+.intro {
+	row-gap: var(--grid-gutter);
+}
+
+.title {
+	grid-column: 1 / -1;
+	font-size: var(--fs-display);
+	font-weight: 500;
+	line-height: var(--lh-tight);
+	letter-spacing: -0.035em;
+	word-spacing: 0.08em;
+}
+
+.summary {
+	grid-column: 1 / -1;
+	font-size: var(--fs-lead);
+	line-height: var(--lh-snug);
+
+	@media (width >= 48em) {
+		grid-column: 1 / span 6;
+	}
+
+	@media (width >= 75em) {
+		grid-column: 1 / span 7;
+	}
+}

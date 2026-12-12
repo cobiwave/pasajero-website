@@ -14,6 +14,8 @@
 
 	/* Spacing */
 	--space-section: 9.6rem;
+	/* SiteHeader height (two rows on mobile). The Hero pads its top by it. */
+	--header-height: 11.2rem;
 
 	/* Type scale */
 	--fs-caption: 1.2rem;
@@ -48,6 +50,7 @@
 		--grid-margin: 4rem;
 
 		--space-section: 14.4rem;
+		--header-height: 10rem;
 
 		--fs-caption: 1.3rem;
 		--fs-body: 1.8rem;
@@ -64,6 +67,7 @@
 		--grid-margin: 6.4rem;
 
 		--space-section: 19.2rem;
+		--header-height: 10.4rem;
 
 		--fs-lead: 2.8rem;
 		--fs-heading: 6.4rem;

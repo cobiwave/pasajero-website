@@ -30,7 +30,14 @@ Commit messages must follow [Conventional Commits](https://www.conventionalcommi
 
 ## Architecture
 
-This is a single-page portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`. Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
+This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: the home page (`/`) and `/estudio` (services and pricing page). The whole site is in Spanish (`lang="es"` on `<html>`). Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
+
+### File organization
+
+- **All components live flat in `app/_components/`**, one `Name.tsx` + `Name.module.css` per component, even if only one route uses them today, so any page can reuse them. Don't create per-route `_components` folders or one folder per component.
+- **Route folders hold only routing files.** For example, `app/estudio/page.tsx` is a Server Component that exports `metadata`, keeps the page's static content in typed arrays at the top, and composes the sections.
+- **Shared non-UI code** lives in `app/_lib/`, for example `motion.ts`.
+- **`Section.module.css`** is shared by several components rather than owned by one. It holds the section rhythm (`padding-block` of half `--space-section`) and the h2 + lead header styles. Combine it with the component's own module.
 
 ### CSS conventions (`app/globals.css`)
 
@@ -46,6 +53,10 @@ This is a single-page portfolio site ("PASAJERO STUDIO") built on the App Router
 - Both global classes are wrapped in `:where()`, which gives them zero specificity, so any CSS Module rule overrides them regardless of stylesheet order.
 - Row subgrids (`grid-template-rows: subgrid`) are applied per component and need an explicit `grid-row: span N`. Without it, the children collapse onto a single row track and overlap.
 - Children place themselves with `grid-column` per breakpoint. Column counts differ per breakpoint, so spans like `1 / span 6` only make sense inside the matching media query.
+
+### Site header
+
+`app/_components/SiteHeader.tsx` is rendered once in `app/layout.tsx`, so every page gets it: the PASAJERO wordmark (links home), the main nav and the social icons. Add a page to the nav by adding it to the `navLinks` array, and only once the route exists. On `/` it floats over the Hero video (`position: absolute`, light type); on other pages it sits in the flow. Its height is the `--header-height` token, which the Hero uses as its top padding, so update the token if the header's content changes height.
 
 ### Dev-only grid overlay
 
