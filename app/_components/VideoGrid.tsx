@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
 import { clsx } from "clsx";
+import { useLenis } from "lenis/react";
 import {
 	childrenOf,
 	motion,
@@ -32,6 +33,8 @@ type VideoGridProps = {
 	videos: VideoPreview[];
 	/** Accessible name of the section. */
 	label: string;
+	/** Repeat the grid endlessly as the page scrolls down (see `useScrollLoop`). */
+	loop?: boolean;
 };
 
 /** Items per layout cycle; must match the 4n+k rules in VideoGrid.module.css. */
@@ -43,6 +46,8 @@ const CYCLE = 4;
  * the video at the start and fully enters it at the end.
  */
 const CAPTION_TRAVEL = 100;
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
 /**
  * Staggered grid of looping previews, alternating left and right. Each one
@@ -66,9 +71,20 @@ const CAPTION_TRAVEL = 100;
  * straddling the edge at the midpoint. It moves .caption itself, which is the
  * blended element, so the blend still works.
  */
-export function VideoGrid({ videos, label }: VideoGridProps) {
+export function VideoGrid({ videos, label, loop = false }: VideoGridProps) {
 	const sectionRef = useRef<HTMLElement>(null);
 	const listRef = useRef<HTMLUListElement>(null);
+
+	// Loop: one "block" holds as many copies of `videos` as it takes to end on
+	// a whole layout cycle (6 videos -> 2 copies = 12 items, 3 cycles), so the
+	// block that follows it lays out exactly like the first one. The list
+	// renders two blocks; useScrollLoop jumps back by one block when the second
+	// one reaches the top of the viewport.
+	const blockSize = videos.length * (CYCLE / gcd(videos.length, CYCLE));
+	const items = loop
+		? Array.from({ length: blockSize * 2 }, (_, i) => videos[i % videos.length])
+		: videos;
+	useScrollLoop(listRef, loop ? blockSize : 0);
 
 	useMotion(sectionRef, {
 		full: () => {
@@ -130,47 +146,116 @@ export function VideoGrid({ videos, label }: VideoGridProps) {
 			ref={sectionRef}
 			className={styles.section}
 			aria-label={label}
+			data-scroll-loop={loop || undefined}
 		>
 			<ul ref={listRef} className={clsx("container", styles.list)}>
-				{videos.map((video, index) => (
-					<li
-						key={`${video.youtubeId}-${index}`}
-						className={styles.item}
-						style={{ "--cycle": Math.floor(index / CYCLE) } as CSSProperties}
-					>
-						<a
-							className={styles.link}
-							href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.youtubeId)}`}
-							target="_blank"
-							rel="noopener noreferrer"
+				{items.map((video, index) => {
+					// Copies exist only for the loop: hidden from screen readers and
+					// skipped by Tab, but still clickable (unlike `inert`).
+					const isCopy = index >= videos.length;
+					return (
+						<li
+							key={`${video.youtubeId}-${index}`}
+							className={styles.item}
+							style={{ "--cycle": Math.floor(index / CYCLE) } as CSSProperties}
+							aria-hidden={isCopy || undefined}
 						>
-							<LoopVideo
-								className={styles.video}
-								src={video.src}
-								poster={video.poster}
-							/>
-							<h2
-								className={clsx(
-									styles.caption,
-									video.captionSize === "large" && styles.captionLarge,
-								)}
+							<a
+								className={styles.link}
+								tabIndex={isCopy ? -1 : undefined}
+								href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.youtubeId)}`}
+								target="_blank"
+								rel="noopener noreferrer"
 							>
-								<span className={styles.captionText}>
-									{video.title}
-									<span className="visually-hidden">
-										{" "}
-										(YouTube, se abre en una pestaña nueva)
+								<LoopVideo
+									className={styles.video}
+									src={video.src}
+									poster={video.poster}
+								/>
+								<h2
+									className={clsx(
+										styles.caption,
+										video.captionSize === "large" && styles.captionLarge,
+									)}
+								>
+									<span className={styles.captionText}>
+										{video.title}
+										<span className="visually-hidden">
+											{" "}
+											(YouTube, se abre en una pestaña nueva)
+										</span>
 									</span>
-								</span>
-							</h2>
-						</a>
-					</li>
-				))}
+								</h2>
+							</a>
+						</li>
+					);
+				})}
 			</ul>
 
 			<CursorTooltip containerRef={listRef} targetSelector={`.${styles.link}`}>
 				YouTube
 			</CursorTooltip>
 		</section>
+	);
+}
+
+/**
+ * Endless downward scroll over a list that renders the same block of items
+ * twice. When the second block's first item reaches the top of the viewport,
+ * the page jumps back by one block length: the viewport shows identical
+ * content before and after, so the jump is invisible. Scrolling up stops at
+ * the top of the page as usual.
+ *
+ * The jump goes through Lenis (`immediate`), so its smoothed state stays in
+ * sync, and any glide still pending from the wheel is re-issued from the new
+ * position, like one more wheel tick, so the scroll doesn't stall at the seam.
+ * ScrollTrigger is updated on the same Lenis scroll event (see SmoothScroll),
+ * so the caption parallax lands on the same values.
+ *
+ * Pass `blockSize` 0 to turn it off.
+ */
+function useScrollLoop(
+	listRef: RefObject<HTMLUListElement | null>,
+	blockSize: number,
+) {
+	// Page offsets, measured on resize rather than on every scroll frame.
+	const seam = useRef({ start: 0, period: 0 });
+
+	useEffect(() => {
+		const list = listRef.current;
+		if (!list || !blockSize) return;
+
+		const measure = () => {
+			const first = list.children[0];
+			const copy = list.children[blockSize];
+			if (!first || !copy) return;
+			const top = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
+			const start = top(copy);
+			seam.current = { start, period: start - top(first) };
+		};
+
+		const observer = new ResizeObserver(measure);
+		observer.observe(list);
+		return () => observer.disconnect();
+	}, [listRef, blockSize]);
+
+	useLenis(
+		(lenis) => {
+			const { start, period } = seam.current;
+			if (!blockSize || period <= 0 || lenis.scroll < start) return;
+
+			const glide = lenis.targetScroll - lenis.animatedScroll;
+			lenis.scrollTo(lenis.scroll - period, { immediate: true, force: true });
+			if (glide !== 0) {
+				const { lerp, duration, easing } = lenis.options;
+				lenis.scrollTo(lenis.targetScroll + glide, {
+					programmatic: false,
+					lerp,
+					duration,
+					easing,
+				});
+			}
+		},
+		[blockSize],
 	);
 }
