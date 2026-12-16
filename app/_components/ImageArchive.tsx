@@ -34,6 +34,15 @@ const ROW = 4;
 /** Short pause before the image moves, on zoom in and zoom out (s). */
 const ZOOM_DELAY = 0.15;
 
+/**
+ * Zoom curve: a slow start, a fast middle and a hard stop, so the photo
+ * "snaps" into place instead of drifting in on a long tail like expo.out.
+ */
+const ZOOM_EASE = "expo.inOut";
+
+/** Duration of the zoom, in and out (s). */
+const ZOOM_DURATION = 0.6;
+
 /** Fade of the dimmed background (s). */
 const DIM_DURATION = 0.6;
 
@@ -150,8 +159,8 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 					y: () => to().y,
 					scale: () => to().scale,
 					delay: ZOOM_DELAY * s,
-					duration: motion.duration * s,
-					ease: motion.ease,
+					duration: ZOOM_DURATION * s,
+					ease: ZOOM_EASE,
 					overwrite: true,
 				});
 			});
@@ -178,8 +187,8 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 					y: 0,
 					scale: 1,
 					delay: ZOOM_DELAY * s,
-					duration: motion.duration * s,
-					ease: motion.ease,
+					duration: ZOOM_DURATION * s,
+					ease: ZOOM_EASE,
 					overwrite: true,
 					clearProps: "transform",
 					onComplete: () => {
@@ -208,7 +217,8 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 
 			// Keep the open photo fitted to the new viewport.
 			const onResize = contextSafe(() => {
-				if (active) gsap.set(frameOf(active), { ...fit(active), overwrite: true });
+				if (active)
+					gsap.set(frameOf(active), { ...fit(active), overwrite: true });
 			});
 
 			document.addEventListener("click", onClick);
@@ -232,10 +242,7 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 		>
 			<ul ref={listRef} className={clsx("container", styles.list)}>
 				{images.map((image, index) => (
-					<li
-						key={`${image.src}-${index}`}
-						className={styles.item}
-					>
+					<li key={`${image.src}-${index}`} className={styles.item}>
 						<button
 							type="button"
 							className={styles.frame}
