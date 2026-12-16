@@ -15,6 +15,21 @@ import styles from "./ContactCta.module.css";
 const whatsappMessage =
 	"Hola PASAJERO, vi la página del Estudio y quiero consultar por un proyecto.";
 
+// Same arrow as CursorTooltip. Decorative: each link's aria-label already
+// says where it goes.
+const arrow = (
+	<svg
+		viewBox="0 0 10 10"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth="1.75"
+		aria-hidden="true"
+		focusable="false"
+	>
+		<path d="M1 9 9 1M3 1h6v6" />
+	</svg>
+);
+
 export function ContactCta() {
 	const containerRef = useRef<HTMLElement>(null);
 	const titleRef = useRef<HTMLHeadingElement>(null);
@@ -61,20 +76,8 @@ export function ContactCta() {
 						rel="noopener noreferrer"
 						aria-label="Escribinos por WhatsApp (se abre en una pestaña nueva)"
 					>
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							aria-hidden="true"
-							focusable="false"
-						>
-							<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z" />
-							<path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z" />
-						</svg>
 						WhatsApp
+						{arrow}
 					</a>
 				</li>
 				<li>
@@ -83,19 +86,8 @@ export function ContactCta() {
 						href="mailto:pasajero.studio@gmail.com"
 						aria-label="Escribinos a pasajero.studio@gmail.com"
 					>
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinejoin="round"
-							aria-hidden="true"
-							focusable="false"
-						>
-							<rect x="3" y="5" width="18" height="14" rx="2" />
-							<path d="M3 7l9 6 9-6" />
-						</svg>
 						pasajero.studio@gmail.com
+						{arrow}
 					</a>
 				</li>
 				<li>
@@ -106,19 +98,8 @@ export function ContactCta() {
 						rel="noopener noreferrer"
 						aria-label="@pasajero.studio en Instagram (se abre en una pestaña nueva)"
 					>
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-							aria-hidden="true"
-							focusable="false"
-						>
-							<rect x="3" y="3" width="18" height="18" rx="5" />
-							<circle cx="12" cy="12" r="4" />
-							<circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none" />
-						</svg>
 						@pasajero.studio
+						{arrow}
 					</a>
 				</li>
 			</ul>

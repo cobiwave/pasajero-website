@@ -22,9 +22,15 @@
 		align-items: center;
 		column-gap: calc(var(--grid-gutter) * 2);
 	}
+
+	/* Hovering one link fades the others; the hovered one stays at full
+	   opacity. */
+	&:has(.link:hover) .link:not(:hover) {
+		opacity: 0.5;
+	}
 }
 
-/* Icon + handle. Inline grid so the focus ring hugs the link, not the row. */
+/* Handle + trailing external arrow. Inline grid so the focus ring hugs the link, not the row. */
 .link {
 	display: inline-grid;
 	grid-auto-flow: column;
@@ -34,13 +40,10 @@
 	line-height: var(--lh-snug);
 	transition: opacity 0.2s ease;
 
+	/* Same size as the CursorTooltip arrow. */
 	& svg {
-		width: 1em;
-		height: 1em;
-	}
-
-	&:hover {
-		opacity: 0.7;
+		width: 0.6em;
+		height: 0.6em;
 	}
 
 	&:focus-visible {
