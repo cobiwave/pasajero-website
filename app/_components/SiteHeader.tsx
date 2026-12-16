@@ -41,7 +41,7 @@ export function SiteHeader() {
 	const headerRef = useRef<HTMLElement>(null);
 	const nameRef = useRef<HTMLSpanElement>(null);
 	const navRef = useRef<HTMLUListElement>(null);
-	const toggleRef = useRef<HTMLButtonElement>(null);
+	const toggleRef = useRef<HTMLSpanElement>(null);
 	const menuRef = useRef<HTMLDialogElement>(null);
 
 	const openMenu = () => menuRef.current?.showModal();
@@ -59,9 +59,10 @@ export function SiteHeader() {
 
 	/*
 	  The header persists across client navigations, so this plays once per load.
-	  Tweens target the wordmark's inner span and the <li>s, never the links:
-	  the links have a CSS opacity transition for hover, and a from() on the
-	  same element would read a mid-transition opacity as its end value.
+	  Tweens target the wordmark's and the toggle's inner spans and the <li>s,
+	  never the links or the button: those have a CSS opacity transition for
+	  hover, and a from() on the same element would read a mid-transition
+	  opacity as its end value (it left "Menú" stuck near opacity 0).
 	*/
 	useMotion(headerRef, {
 		full: () => {
@@ -105,14 +106,15 @@ export function SiteHeader() {
 				</nav>
 
 				<button
-					ref={toggleRef}
 					type="button"
 					className={styles.toggle}
 					aria-haspopup="dialog"
 					aria-controls="site-menu"
 					onClick={openMenu}
 				>
-					Menú
+					<span ref={toggleRef} className={styles.toggleText}>
+						Menú
+					</span>
 				</button>
 			</div>
 

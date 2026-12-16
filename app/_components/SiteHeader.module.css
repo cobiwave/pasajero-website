@@ -126,6 +126,11 @@
 	}
 }
 
+/* Block-level so the reveal's translate applies. */
+.toggleText {
+	display: block;
+}
+
 .name,
 .toggle {
 	transition: opacity 0.2s ease;
