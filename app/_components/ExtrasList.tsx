@@ -21,6 +21,7 @@ const extras: Extra[] = [
 	},
 	{ concept: "Pack de 10 fotos editadas", price: "USD 30" },
 	{ concept: "Ronda de cambios adicional", price: "USD 20" },
+	{ concept: "Hora extra de rodaje", price: "USD 40" },
 	{ concept: "Entrega urgente (menos de 72 h)", price: "+30 %" },
 	{ concept: "Traslado fuera de CABA", price: "A cotizar" },
 ];

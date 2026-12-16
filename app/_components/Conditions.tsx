@@ -14,6 +14,7 @@ import styles from "./Conditions.module.css";
 
 const conditions: string[] = [
 	"50 % de anticipo para reservar la fecha; el resto contra entrega.",
+	"Si el clima impide el rodaje, se reprograma sin costo. Si el cliente cancela con menos de 48 h de aviso, pierde el anticipo.",
 	"Cada pieza incluye 2 rondas de cambios. Las rondas extra se cobran aparte.",
 	"Entrega de reels en un plazo de 5 días hábiles desde la grabación o desde la recepción del material.",
 	"La música se usa con licencia libre de derechos o la provee el cliente.",

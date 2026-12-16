@@ -36,14 +36,18 @@ const oneOffProjects: Plan[] = [
 		name: "Jornada completa de rodaje",
 		pricePrefix: "Desde",
 		price: "280",
-		includes: ["Hasta 8 h", "Material en bruto"],
+		includes: [
+			"Hasta 8 h con cámara Sony FX30",
+			"Grabación en log",
+			"Material en bruto",
+		],
 	},
 	{
 		name: "Video musical",
 		pricePrefix: "Desde",
-		price: "500",
+		price: "650",
 		includes: [
-			"Media jornada de rodaje (hasta 4 h)",
+			"Rodaje de hasta 8 h con Sony FX30",
 			"Edición completa y colorización",
 			"1 versión vertical para redes",
 		],
