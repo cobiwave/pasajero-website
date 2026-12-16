@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { SiteHeader } from "./_components/SiteHeader";
+import { SmoothScroll } from "./_components/SmoothScroll";
 import { neueHaasDisplay } from "./fonts/neue-haas-display";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 				<noscript>
 					<style>{"[data-reveal] { visibility: visible !important; }"}</style>
 				</noscript>
+				<SmoothScroll />
 				<SiteHeader />
 				{children}
 				<GridOverlay />
