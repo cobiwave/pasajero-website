@@ -8,8 +8,8 @@
   Every item sets two custom properties for its caption:
   --span         columns the video spans at the current breakpoint
   --caption-col  columns from the video's left edge to the caption's start
-  The caption's `left` is derived from them, so it always lands on a grid
-  column line inside the video.
+  The caption's start offset is derived from them, so it lands on a grid
+  column line inside the video whenever the title fits from there.
 
   Nothing above the caption may create a stacking context (no transform,
   opacity, filter or z-index on .item / .link): the caption's
@@ -160,8 +160,9 @@
 .caption {
 	position: absolute;
 	bottom: 0;
-	left: calc(var(--caption-col) * (100% + var(--grid-gutter)) / var(--span));
+	left: 0;
 	right: 0;
+	display: flex;
 	translate: 0 calc(50% + var(--caption-shift, 0%));
 	font-size: var(--fs-lead);
 	font-weight: 500;
@@ -169,6 +170,19 @@
 	letter-spacing: -0.04em;
 	color: var(--color-on-media);
 	mix-blend-mode: difference;
+}
+
+/*
+  Start offset as a shrinkable spacer: the title starts on its column line
+  when it fits from there; when it doesn't, the spacer gives way and the
+  title slides left until it ends on the video's right edge, so it never
+  breaks inside a word (the global `overflow-wrap: break-word` would) or
+  overflows the video. Only a title wider than the whole video wraps, between
+  words.
+*/
+.caption::before {
+	content: "";
+	flex: 0 1 calc(var(--caption-col) * (100% + var(--grid-gutter)) / var(--span));
 }
 
 /* Large variant (captionSize: "large"): heading size, like a page title. */
@@ -180,4 +194,6 @@
    for its position and parallax, and transforms need a block box. */
 .captionText {
 	display: block;
+	flex: none;
+	max-width: 100%;
 }
