@@ -25,7 +25,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
-		<html lang="es" className={neueHaasDisplay.variable}>
+		/*
+		  suppressHydrationWarning: Chrome on iOS adds its own attribute to <html>
+		  (`__gcrremoteframetoken`) before React hydrates. It only silences
+		  attribute mismatches on <html> itself, not on its children.
+		*/
+		<html
+			lang="es"
+			className={neueHaasDisplay.variable}
+			suppressHydrationWarning
+		>
 			<body>
 				{/* Sections with data-reveal are hidden until GSAP runs; show them without JS. */}
 				<noscript>
