@@ -50,6 +50,16 @@ const oneOffProjects: Plan[] = [
 	},
 ];
 
+/*
+  Placeholder content: both showcases use the home page's loop until the real
+  clips exist. Drop each clip in /public/videos and point `src` (and `poster`)
+  at it.
+*/
+const placeholder = {
+	src: "/videos/placeholder.mp4",
+	poster: "/videos/placeholder.webp",
+};
+
 const showcases: ShowcaseProps[] = [
 	{
 		heading: "Video musical",
@@ -57,9 +67,10 @@ const showcases: ShowcaseProps[] = [
 			"Un plano secuencia de 9 minutos, sin un solo corte: un EP de 3 canciones en una sola toma. Rodaje en Sony FX30 en log, edición y colorización.",
 		videos: [
 			{
-				id: "O7Vcb10u-7M",
+				youtubeId: "O7Vcb10u-7M",
 				title:
 					"TIEMPO por NERO BARUTA | Antes de que vayas - El Tiempo que no estás - Ni terminamos ese vino",
+				...placeholder,
 			},
 		],
 		testimonial: {
@@ -74,7 +85,11 @@ const showcases: ShowcaseProps[] = [
 		description:
 			"Un bodyboarder llegó con 18 minutos de clips en bruto y se fue con un part listo para publicar: selección, música, intro y créditos. Como extra, 3 reels verticales para redes.",
 		videos: [
-			{ id: "8PNkJbSEhr4", title: "Leoylan Montesinos | PASAJERO | BODYBOARD" },
+			{
+				youtubeId: "8PNkJbSEhr4",
+				title: "Leoylan Montesinos | PASAJERO | BODYBOARD",
+				...placeholder,
+			},
 		],
 		testimonial: {
 			quote:

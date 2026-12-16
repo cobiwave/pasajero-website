@@ -2,10 +2,9 @@
 
 import { useId, useRef } from "react";
 import { clsx } from "clsx";
-import {
-	YouTubeEmbed,
-	type YouTubeVideo,
-} from "./YouTubeEmbed";
+import { CursorTooltip } from "./CursorTooltip";
+import { LoopVideo } from "./LoopVideo";
+import type { VideoPreview } from "./VideoGrid";
 import {
 	childrenOf,
 	motion,
@@ -17,7 +16,8 @@ import styles from "./Showcase.module.css";
 export type ShowcaseProps = {
 	heading: string;
 	description: string;
-	videos: [YouTubeVideo];
+	/** Muted loop preview that links out to the full video on YouTube. */
+	videos: [VideoPreview];
 	testimonial: { quote: string; author: string; role?: string };
 	/** Desktop: video on the right, text on the left. Default false. */
 	inverted?: boolean;
@@ -26,8 +26,8 @@ export type ShowcaseProps = {
 };
 
 /**
- * Two-column work sample: video on one side, description + testimonial on
- * the other. `inverted` only swaps the grid columns, so the DOM, reading and
+ * Two-column work sample: a looping preview (linking to YouTube) on one side,
+ * description + testimonial on the other. `inverted` only swaps the grid columns, so the DOM, reading and
  * tab order stay the same (video, then text) in both variants.
  */
 export function Showcase({
@@ -65,7 +65,22 @@ export function Showcase({
 		>
 			<div ref={videosRef} className={clsx("subgrid", styles.videos)}>
 				{videos.map((video) => (
-					<YouTubeEmbed key={video.id} video={video} className={styles.video} />
+					<a
+						key={video.youtubeId}
+						className={styles.link}
+						href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.youtubeId)}`}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<LoopVideo
+							className={styles.video}
+							src={video.src}
+							poster={video.poster}
+						/>
+						<span className="visually-hidden">
+							{video.title} (YouTube, se abre en una pestaña nueva)
+						</span>
+					</a>
 				))}
 			</div>
 
@@ -85,6 +100,12 @@ export function Showcase({
 					</figcaption>
 				</figure>
 			</div>
+
+			{/* Outside .videos: the reveal transforms its children, and a
+			    transformed ancestor would break the tooltip's position: fixed. */}
+			<CursorTooltip containerRef={videosRef} targetSelector={`.${styles.link}`}>
+				YouTube
+			</CursorTooltip>
 		</section>
 	);
 }
