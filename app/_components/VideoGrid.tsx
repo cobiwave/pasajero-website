@@ -9,6 +9,7 @@ import {
 	gsap,
 	ScrollTrigger,
 } from "@/app/_lib/motion";
+import { CursorTooltip } from "./CursorTooltip";
 import { LoopVideo } from "./LoopVideo";
 import styles from "./VideoGrid.module.css";
 
@@ -124,6 +125,10 @@ export function VideoGrid({ videos, label }: VideoGridProps) {
 					</li>
 				))}
 			</ul>
+
+			<CursorTooltip containerRef={listRef} targetSelector={`.${styles.link}`}>
+				YouTube
+			</CursorTooltip>
 		</section>
 	);
 }
