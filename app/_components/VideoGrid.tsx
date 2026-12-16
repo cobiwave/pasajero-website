@@ -13,9 +13,14 @@ import { CursorTooltip } from "./CursorTooltip";
 import { LoopVideo } from "./LoopVideo";
 import styles from "./VideoGrid.module.css";
 
+/** Caption size variants; `small` is the default. */
+export type CaptionSize = "small" | "large";
+
 export type VideoPreview = {
 	/** Caption shown over the preview; also the link's accessible name. */
 	title: string;
+	/** Caption size: `small` (lead, default) or `large` (heading). */
+	captionSize?: CaptionSize;
 	/** YouTube video ID (the `v=` value in a watch URL) the preview links to. */
 	youtubeId: string;
 	/** Short muted .mp4 loop under /public. */
@@ -33,6 +38,13 @@ type VideoGridProps = {
 const CYCLE = 4;
 
 /**
+ * Caption parallax range, in % of the caption's own height, either side of its
+ * rest position (straddling the video's bottom edge). Above 50 it fully leaves
+ * the video at the start and fully enters it at the end.
+ */
+const CAPTION_TRAVEL = 100;
+
+/**
  * Staggered grid of looping previews, alternating left and right. Each one
  * links out to the full video on YouTube.
  *
@@ -47,6 +59,12 @@ const CYCLE = 4;
  * caption's inner text, never .item or .link: a transform or opacity there
  * would create a stacking context and break the caption's mix-blend-mode (see
  * VideoGrid.module.css).
+ *
+ * Each caption also has its own scroll parallax: a scrubbed tween of the
+ * `--caption-shift` custom property (read by `translate` in the CSS) carries
+ * it from below the video to inside it while the item crosses the viewport,
+ * straddling the edge at the midpoint. It moves .caption itself, which is the
+ * blended element, so the blend still works.
  */
 export function VideoGrid({ videos, label }: VideoGridProps) {
 	const sectionRef = useRef<HTMLElement>(null);
@@ -84,6 +102,25 @@ export function VideoGrid({ videos, label }: VideoGridProps) {
 					isFirstBatch = false;
 				},
 			});
+
+			// 3. Parallax del caption: cruza el borde inferior del video mientras
+			// el item atraviesa el viewport (mitad dentro, mitad fuera en el centro).
+			items.forEach((li) => {
+				gsap.fromTo(
+					li.querySelector(`.${styles.caption}`),
+					{ "--caption-shift": `${CAPTION_TRAVEL}%` },
+					{
+						"--caption-shift": `${-CAPTION_TRAVEL}%`,
+						ease: "none",
+						scrollTrigger: {
+							trigger: li,
+							start: "top bottom",
+							end: "bottom top",
+							scrub: true,
+						},
+					},
+				);
+			});
 		},
 	});
 
@@ -112,7 +149,12 @@ export function VideoGrid({ videos, label }: VideoGridProps) {
 								src={video.src}
 								poster={video.poster}
 							/>
-							<h2 className={styles.caption}>
+							<h2
+								className={clsx(
+									styles.caption,
+									video.captionSize === "large" && styles.captionLarge,
+								)}
+							>
 								<span className={styles.captionText}>
 									{video.title}
 									<span className="visually-hidden">

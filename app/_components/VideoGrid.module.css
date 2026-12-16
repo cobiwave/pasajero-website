@@ -150,30 +150,34 @@
 
 /*
   White + difference: reads dark on the page background and inverts the
-  footage where it overlaps the video. Straddles the bottom edge on mobile and
-  tablet; sits inside the video on desktop.
+  footage where it overlaps the video. At rest it straddles the bottom edge.
+
+  --caption-shift is the scroll parallax, in % of the caption's own height:
+  VideoGrid.tsx scrubs it from positive (below the video) to negative (inside
+  it) as the item crosses the viewport, so the caption slides across the edge.
+  Without JS or with reduced motion it stays 0 and the caption straddles.
 */
 .caption {
 	position: absolute;
 	bottom: 0;
 	left: calc(var(--caption-col) * (100% + var(--grid-gutter)) / var(--span));
 	right: 0;
-	translate: 0 50%;
+	translate: 0 calc(50% + var(--caption-shift, 0%));
 	font-size: var(--fs-lead);
 	font-weight: 500;
 	line-height: var(--lh-tight);
 	letter-spacing: -0.04em;
 	color: var(--color-on-media);
 	mix-blend-mode: difference;
+}
 
-	@media (width >= 75em) {
-		translate: none;
-		padding-block-end: 0.3em;
-	}
+/* Large variant (captionSize: "large"): heading size, like a page title. */
+.captionLarge {
+	font-size: var(--fs-heading);
 }
 
 /* The reveal animates this, not .caption: .caption already uses `translate`
-   for its position, and transforms need a block box. */
+   for its position and parallax, and transforms need a block box. */
 .captionText {
 	display: block;
 }
