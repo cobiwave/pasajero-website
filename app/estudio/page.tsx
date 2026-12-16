@@ -92,7 +92,8 @@ const showcases: ShowcaseProps[] = [
 			{
 				youtubeId: "8PNkJbSEhr4",
 				title: "Leoylan Montesinos | PASAJERO | BODYBOARD",
-				...placeholder,
+				src: "/videos/leoylan/PREVIEW_VIDEO.mp4",
+				poster: "/videos/leoylan/PREVIEW_IMG.jpg",
 			},
 		],
 		testimonial: {
