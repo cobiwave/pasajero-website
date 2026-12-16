@@ -22,6 +22,7 @@ export const motion = {
 		words: 0.08,
 		items: 0.1,
 	},
+	afterHeader: 0.5,
 } as const;
 
 type MotionOptions = {
@@ -97,4 +98,4 @@ export function childrenOf(el: Element | null) {
 	return gsap.utils.toArray<HTMLElement>(el?.children ?? []);
 }
 
-export { gsap };
+export { gsap, ScrollTrigger };

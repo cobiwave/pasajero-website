@@ -146,11 +146,6 @@
 	object-fit: cover;
 	/* Shows until the poster loads. */
 	background: var(--color-placeholder);
-	transition: opacity 0.2s ease;
-
-	.link:hover & {
-		opacity: 0.85;
-	}
 }
 
 /*
@@ -175,4 +170,10 @@
 		translate: none;
 		padding-block-end: 0.3em;
 	}
+}
+
+/* The reveal animates this, not .caption: .caption already uses `translate`
+   for its position, and transforms need a block box. */
+.captionText {
+	display: block;
 }
