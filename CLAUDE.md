@@ -30,7 +30,7 @@ Commit messages must follow [Conventional Commits](https://www.conventionalcommi
 
 ## Architecture
 
-This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: the home page (`/`) and `/estudio` (services and pricing page). The whole site is in Spanish (`lang="es"` on `<html>`). Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
+This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: the home page (`/`, a staggered grid of looping video previews that link to YouTube) and `/estudio` (services and pricing page). The whole site is in Spanish (`lang="es"` on `<html>`). Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
 
 ### File organization
 
@@ -48,7 +48,7 @@ This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: 
 
 ### Grid system
 
-- `.container` is the page-level 4/8/12-column grid. Every page block (for example `Hero`) is a `.container` and combines it with its module class using `clsx`: `className={clsx("container", styles.hero)}`. Use `clsx` (not template strings) whenever an element has more than one class or conditional classes.
+- `.container` is the page-level 4/8/12-column grid. Every page block (for example `ServicesIntro`) is a `.container` and combines it with its module class using `clsx`: `className={clsx("container", styles.intro)}`. Use `clsx` (not template strings) whenever an element has more than one class or conditional classes.
 - `.subgrid` is a nested group that inherits the parent's column tracks (`grid-template-columns: subgrid`) and spans the full width by default.
 - Both global classes are wrapped in `:where()`, which gives them zero specificity, so any CSS Module rule overrides them regardless of stylesheet order.
 - Row subgrids (`grid-template-rows: subgrid`) are applied per component and need an explicit `grid-row: span N`. Without it, the children collapse onto a single row track and overlap.
@@ -56,7 +56,11 @@ This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: 
 
 ### Site header
 
-`app/_components/SiteHeader.tsx` is rendered once in `app/layout.tsx`, so every page gets it: the PASAJERO wordmark (links home), the main nav and the social icons. Add a page to the nav by adding it to the `navLinks` array, and only once the route exists. On `/` it floats over the Hero video (`position: absolute`, light type); on other pages it sits in the flow. Its height is the `--header-height` token, which the Hero uses as its top padding, so update the token if the header's content changes height.
+`app/_components/SiteHeader.tsx` is rendered once in `app/layout.tsx`, so every page gets it: the PASAJERO wordmark on the far left (links home) and the main nav centered. It is full-bleed (`max-width: none`) and sits in the flow on every page. Below 48em the nav is replaced by a "Menú" button that opens a full-screen modal `<dialog>` (no animation; Escape and "Cerrar" close it, links close it on click). Add a page to the nav by adding it to the `navLinks` array, and only once the route exists; both navs read from it. Its height is the `--header-height` token, which the menu's top bar reuses so the wordmark doesn't move when the menu opens.
+
+### Home video grid
+
+`app/_components/VideoGrid.tsx` takes a typed `videos` array from `app/page.tsx` (`title`, `youtubeId`, `src` of a muted .mp4 loop under `public/videos/`, optional `poster`). The placement pattern lives in `VideoGrid.module.css` as a cycle of 4 `nth-child` rules per breakpoint; on desktop each item's `grid-row` is computed from a `--cycle` index set inline. Captions use `mix-blend-mode: difference`, so nothing between them and the page (`.item`, `.link`) may create a stacking context: no transform, opacity, filter or z-index, which also rules out GSAP reveals on those elements. `LoopVideo` plays a clip only while it is on screen and the user has no reduced-motion preference.
 
 ### Dev-only grid overlay
 
@@ -68,7 +72,7 @@ Animations use `gsap` and `@gsap/react`. All GSAP access goes through `app/_lib/
 
 - **Tokens:** `motion` holds the shared `duration`, `ease`, fade-up distance `y` and `stagger.words` / `stagger.items`. Use them so every section moves the same way.
 - **`useMotion(scopeRef, { full, reduced? })`** wraps `useGSAP` and `gsap.matchMedia()`. `full` runs under `prefers-reduced-motion: no-preference`, and the optional `reduced` runs under `reduce`. Tweens are reverted on unmount and whenever the OS setting changes. Components that call it must be `"use client"`.
-- **`revealTimeline(trigger?)`** returns a timeline with the shared defaults. With a `trigger`, it plays once when the trigger reaches `top 75%` of the viewport. Without one it plays immediately, as in `Hero`.
+- **`revealTimeline(trigger?)`** returns a timeline with the shared defaults. With a `trigger`, it plays once when the trigger reaches `top 75%` of the viewport. Without one it plays immediately, as in `SiteHeader`.
 - **`splitWords(el)`** applies `SplitText` with masked words for a "rise from below" reveal (animate `split.words` with `yPercent: motion.maskOffset`). The masks get the global `.split-word-mask` class from `globals.css`, which pads them so glyph overhangs aren't clipped.
 - **`childrenOf(el)`** returns an element's children as an array, for staggering list items.
 - **Flash prevention:** put `data-reveal` on the scope element. `globals.css` hides `[data-reveal]` with `visibility: hidden`, and `useMotion` reveals the scope (`autoAlpha: 1`) after the `from()` tweens have set their start state. A `<noscript>` style in `app/layout.tsx` keeps these sections visible when JS is off.

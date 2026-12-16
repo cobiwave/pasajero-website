@@ -1,66 +1,52 @@
 /*
-  Site header: wordmark · nav · socials.
-  Mobile: two rows (wordmark + socials, then nav). Tablet and up: one row.
-  Its height is --header-height (globals.css), so the Hero can leave room for
-  it when the header floats over the video.
+  Site header: wordmark on the left, nav centered (tablet and up).
+  Mobile: wordmark + "Menú" button, which opens a full-screen menu.
+  Full-bleed (no max-width), so the wordmark sits at the far left at any
+  width. Its height is --header-height (globals.css), which the menu's top bar
+  reuses so the wordmark doesn't move when the menu opens.
 */
 .header {
 	position: relative;
 	z-index: 10;
 }
 
-/* Home: floats over the Hero video. */
-.overlay {
-	position: absolute;
-	inset: 0 0 auto;
-	color: var(--color-on-media);
+.bar,
+.menuInner {
+	max-width: none;
+	padding-inline: var(--header-margin);
 }
 
-.inner {
+.bar {
 	min-height: var(--header-height);
-	align-content: center;
-	row-gap: 0.8rem;
+	align-items: center;
 }
 
 .name {
-	grid-column: 1 / -2;
+	grid-column: 1 / span 3;
 	grid-row: 1;
-	align-self: center;
 	justify-self: start;
 	font-family: var(--font-stretch-pro), var(--font-sans);
 	font-size: var(--fs-lead);
 	/* Stretch Pro is already extended; extra tracking makes it fall apart. */
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
-
-	@media (width >= 48em) {
-		grid-column: 1 / span 3;
-	}
-
-	@media (width >= 75em) {
-		grid-column: 1 / span 4;
-	}
-}
-
-.nav {
-	grid-column: 1 / -1;
-	grid-row: 2;
-	align-self: center;
-
-	@media (width >= 48em) {
-		grid-column: 5 / -2;
-		grid-row: 1;
-	}
-
-	/* Desktop: lines up with the Hero intro (column 9). */
-	@media (width >= 75em) {
-		grid-column: 9 / -2;
-	}
 }
 
 /* Block-level so the reveal's translate applies. */
 .nameText {
 	display: block;
+}
+
+/* Centered on the whole bar, not on the columns left over by the wordmark. */
+.nav {
+	display: none;
+
+	@media (width >= 48em) {
+		display: block;
+		grid-column: 1 / -1;
+		grid-row: 1;
+		justify-self: center;
+	}
 }
 
 .navList {
@@ -69,9 +55,64 @@
 	column-gap: 2.4rem;
 }
 
-.name,
+.navLink {
+	font-size: var(--fs-body);
+	font-weight: 500;
+}
+
+/*
+  Hover: the hovered (or keyboard-focused) link stays black and every other
+  link in the same list fades to gray.
+*/
 .navLink,
-.social {
+.menuLink {
+	color: var(--color-fg);
+	text-underline-offset: 0.12em;
+	text-decoration-thickness: 1px;
+	transition: color 0.25s ease;
+
+	ul:has(&:is(:hover, :focus-visible)) &:not(:hover, :focus-visible) {
+		color: var(--color-muted);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	&[aria-current="page"] {
+		text-decoration-line: underline;
+	}
+}
+
+.menuLink {
+	text-decoration-thickness: 0.04em;
+}
+
+/* "Menú" / "Cerrar". Hidden from tablet up, where the nav is inline. */
+.toggle {
+	grid-column: -2 / -1;
+	grid-row: 1;
+	justify-self: end;
+	/* Padding grows the hit area to ~44px; the negative margin cancels it out
+	   so the text still sits flush with the grid edge. */
+	padding: 1.2rem;
+	margin: -1.2rem;
+	font: inherit;
+	font-size: var(--fs-body);
+	font-weight: 500;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	@media (width >= 48em) {
+		display: none;
+	}
+}
+
+.name,
+.toggle {
 	transition: opacity 0.2s ease;
 
 	&:hover {
@@ -84,39 +125,50 @@
 	}
 }
 
-.navLink {
-	font-size: var(--fs-body);
-	text-underline-offset: 0.3em;
-	text-decoration-thickness: 1px;
+/*
+  Full-screen mobile menu. A modal <dialog>: the browser traps focus and
+  closes it on Escape. No display rule here, so the UA's
+  `dialog:not([open]) { display: none }` still hides it when closed.
+*/
+.menu {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--color-fg);
+	background: var(--color-bg);
 
-	&[aria-current="page"] {
-		text-decoration-line: underline;
+	&::backdrop {
+		background: none;
 	}
 }
 
-/* Top-right, vertically centered on the wordmark. Sized off --fs-lead so it
-   scales with PASAJERO at every breakpoint. */
-.socials {
-	grid-column: -2 / -1;
-	grid-row: 1;
-	align-self: center;
-	justify-self: end;
-	display: flex;
-	/* Equal to 2× the link padding, so the enlarged hit areas don't overlap. */
-	gap: 2rem;
+/* Stop the page behind from scrolling while the menu is open. */
+:global(html):has(.menu[open]) {
+	overflow: hidden;
 }
 
-.social {
-	display: grid;
-	/* Padding grows the hit area to ~44px; the negative margin cancels it out
-	   so the icon still sits flush with the grid edge. */
-	padding: 1rem;
-	margin: -1rem;
-	font-size: var(--fs-lead);
-	color: inherit;
+/* Rows: top bar (same height as the header) · free space · links. */
+.menuInner {
+	height: 100%;
+	grid-template-rows: var(--header-height) 1fr auto;
+	align-items: center;
+	padding-block-end: 4rem;
+}
 
-	& svg {
-		width: 1em;
-		height: 1em;
-	}
+.menuNav {
+	grid-column: 1 / -1;
+	grid-row: 3;
+}
+
+.menuLink {
+	font-size: var(--fs-display);
+	font-weight: 500;
+	line-height: var(--lh-snug);
+	letter-spacing: -0.035em;
 }

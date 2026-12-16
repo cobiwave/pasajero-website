@@ -14,8 +14,11 @@
 
 	/* Spacing */
 	--space-section: 9.6rem;
-	/* SiteHeader height (two rows on mobile). The Hero pads its top by it. */
-	--header-height: 11.2rem;
+	/* SiteHeader height. The mobile menu's top bar reuses it to line up. */
+	--header-height: 6.4rem;
+	/* SiteHeader side padding: tighter than --grid-margin, so the wordmark sits
+	   near the viewport edge. Same at every breakpoint. */
+	--header-margin: 2.5rem;
 
 	/* Type scale */
 	--fs-caption: 1.2rem;
@@ -50,7 +53,7 @@
 		--grid-margin: 4rem;
 
 		--space-section: 14.4rem;
-		--header-height: 10rem;
+		--header-height: 8rem;
 
 		--fs-caption: 1.3rem;
 		--fs-body: 1.8rem;
@@ -67,7 +70,7 @@
 		--grid-margin: 6.4rem;
 
 		--space-section: 19.2rem;
-		--header-height: 10.4rem;
+		--header-height: 9.6rem;
 
 		--fs-lead: 2.8rem;
 		--fs-heading: 6.4rem;
@@ -189,6 +192,19 @@ video {
 	margin-inline: -0.1em;
 	padding-block-end: 0.1em;
 	margin-block-end: -0.1em;
+}
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
 }
 
 /*
