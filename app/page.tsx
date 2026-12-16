@@ -5,9 +5,6 @@ import { VideoGrid, type VideoPreview } from "./_components/VideoGrid";
   exist. Drop each clip in /public/videos and point `src` (and `poster`) at it.
   `captionSize` is set by hand on a few items for now; it will become an
   authorable field once the videos come from Payload CMS.
-
-  The grid loops endlessly (`loop`), so the home page has no end and no footer.
-  Any number of videos works: VideoGrid repeats them up to a whole layout cycle.
 */
 const placeholder = {
 	src: "/videos/placeholder.mp4",
@@ -42,7 +39,7 @@ export default function Home() {
 	return (
 		<main>
 			<h1 className="visually-hidden">PASAJERO STUDIO</h1>
-			<VideoGrid label="Videos" videos={videos} loop />
+			<VideoGrid label="Videos" videos={videos} />
 		</main>
 	);
 }
