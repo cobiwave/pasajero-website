@@ -4,10 +4,30 @@
   Full-bleed (no max-width), so the wordmark sits at the far left at any
   width. Its height is --header-height (globals.css), which the menu's top bar
   reuses so the wordmark doesn't move when the menu opens.
+
+  Sticky and transparent: the page scrolls under it. It must stay a direct
+  child of <body> for sticky to span the whole page.
+
+  Like the VideoGrid captions, the text is white + difference: it reads dark
+  on the page background and inverts whatever scrolls under it. The blend goes
+  on .header, not on the text: sticky + z-index make .header a stacking
+  context, so text blending inside it would only see the header's own
+  transparent background. The modal menu sits in the top layer, outside this
+  blend, so it keeps its normal colors (set on .menu).
+
+  --link-muted is the gray the other links fade to on hover. In the header it
+  is pre-inverted: #868687 differenced against --color-bg (#f4f4f1) renders as
+  --color-muted (#6e6e6a).
 */
 .header {
-	position: relative;
+	--link: var(--color-on-media);
+	--link-muted: #868687;
+
+	position: sticky;
+	top: 0;
 	z-index: 10;
+	color: var(--color-on-media);
+	mix-blend-mode: difference;
 }
 
 .bar,
@@ -61,27 +81,22 @@
 }
 
 /*
-  Hover: the hovered (or keyboard-focused) link stays black and every other
-  link in the same list fades to gray.
+  Hover: the hovered (or keyboard-focused) link keeps its color and every
+  other link in the same list fades to gray. --link / --link-muted are set on
+  .header (blended) and .menu (not blended).
 */
 .navLink,
 .menuLink {
-	color: var(--color-fg);
-	text-underline-offset: 0.12em;
-	text-decoration-thickness: 1px;
+	color: var(--link);
 	transition: color 0.25s ease;
 
 	ul:has(&:is(:hover, :focus-visible)) &:not(:hover, :focus-visible) {
-		color: var(--color-muted);
+		color: var(--link-muted);
 	}
 
 	&:focus-visible {
 		outline: 2px solid currentColor;
 		outline-offset: 2px;
-	}
-
-	&[aria-current="page"] {
-		text-decoration-line: underline;
 	}
 }
 
@@ -131,6 +146,9 @@
   `dialog:not([open]) { display: none }` still hides it when closed.
 */
 .menu {
+	--link: var(--color-fg);
+	--link-muted: var(--color-muted);
+
 	position: fixed;
 	inset: 0;
 	width: 100%;
