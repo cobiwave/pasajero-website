@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ImageArchive } from "@/app/_components/ImageArchive";
-import { getArchiveImages } from "@/app/_lib/archive";
+import { getArchiveImages } from "@/app/_lib/archive-images";
 
 export const metadata: Metadata = {
 	title: "Archivo — PASAJERO STUDIO",
