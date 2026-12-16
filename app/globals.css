@@ -14,7 +14,8 @@
 
 	/* Spacing */
 	--space-section: 9.6rem;
-	/* SiteHeader height. The mobile menu's top bar reuses it to line up. */
+	/* SiteHeader height, the same at every breakpoint. The mobile menu's top
+	   bar reuses it to line up, and the ImageArchive zoom keeps clear of it. */
 	--header-height: 6.4rem;
 	/* SiteHeader side padding: tighter than --grid-margin, so the wordmark sits
 	   near the viewport edge. Same at every breakpoint. */
@@ -53,7 +54,6 @@
 		--grid-margin: 4rem;
 
 		--space-section: 14.4rem;
-		--header-height: 8rem;
 
 		--fs-caption: 1.3rem;
 		--fs-body: 1.8rem;
@@ -70,7 +70,6 @@
 		--grid-margin: 6.4rem;
 
 		--space-section: 19.2rem;
-		--header-height: 9.6rem;
 
 		--fs-lead: 2.8rem;
 		--fs-heading: 6.4rem;
