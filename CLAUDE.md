@@ -30,7 +30,7 @@ Commit messages must follow [Conventional Commits](https://www.conventionalcommi
 
 ## Architecture
 
-This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: the home page (`/`, a staggered grid of looping video previews that link to YouTube) and `/estudio` (services and pricing page). The whole site is in Spanish (`lang="es"` on `<html>`). Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
+This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: the home page (`/`, a staggered grid of looping video previews that link to YouTube), `/estudio` (services and pricing page) and `/archivo` (a photo archive grid with click-to-zoom). The whole site is in Spanish (`lang="es"` on `<html>`). Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
 
 ### File organization
 
@@ -61,6 +61,10 @@ This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: 
 ### Home video grid
 
 `app/_components/VideoGrid.tsx` takes a typed `videos` array from `app/page.tsx` (`title`, `youtubeId`, `src` of a muted .mp4 loop under `public/videos/`, optional `poster`, optional `captionSize`: `"small"` (default, `--fs-lead`) or `"large"` (`--fs-heading`)). The placement pattern lives in `VideoGrid.module.css` as a cycle of 4 `nth-child` rules per breakpoint; on desktop each item's `grid-row` is computed from a `--cycle` index set inline. Each caption has a scrubbed scroll parallax (GSAP tweens the `--caption-shift` custom property that the caption's `translate` reads), so it slides from below the video to inside it, straddling the bottom edge at the midpoint. Captions use `mix-blend-mode: difference`, so nothing between them and the page (`.item`, `.link`) may create a stacking context: no transform, opacity, filter or z-index, which also rules out GSAP reveals on those elements. `LoopVideo` plays a clip only while it is on screen and the user has no reduced-motion preference.
+
+### Photo archive
+
+`app/_components/ImageArchive.tsx` takes a typed `images` array from `app/archivo/page.tsx` (`src` under `public/archivo/`, `alt`, intrinsic `width`/`height`) and renders them with `next/image`, cropped to 2:3: 2 per row on mobile and tablet, 4 on desktop, with the header's side margin. Clicking a photo zooms it: the page dims to half through a fixed `.overlay`, scrolling stops (the same `html { overflow: hidden }` + Lenis `autoToggle` as the mobile menu) and, after `ZOOM_DELAY`, GSAP transforms the photo's button to the center of `.stage`, a fixed box laid out in CSS with the tokens (clear of the header). Any click anywhere, or Escape, sends it back after the same delay; the listeners sit on the document. The state is written directly as `data-zoom` (`"open"` / `"closing"`) on the `<li>` and the section, not React state; the CSS reads it for stacking (overlay z 1, zoomed item z 2-3, header z 10 above both), cursors (`zoom-in` / `zoom-out`) and the scroll lock. The reveal animates the `<img>` and the zoom its button, so the two never fight. `sizes` targets the zoomed size, because the zoom scales the same `<img>`.
 
 ### Dev-only grid overlay
 

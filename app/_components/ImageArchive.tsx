@@ -1,0 +1,264 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import { clsx } from "clsx";
+import {
+	childrenOf,
+	gsap,
+	motion,
+	ScrollTrigger,
+	useGSAP,
+	useMotion,
+} from "@/app/_lib/motion";
+import styles from "./ImageArchive.module.css";
+
+export type ArchiveImage = {
+	src: string;
+	/** Describes the photo; also names its zoom button. */
+	alt: string;
+	/** Intrinsic size of the file, in px. The grid crops it to 2:3. */
+	width: number;
+	height: number;
+};
+
+type ImageArchiveProps = {
+	images: ArchiveImage[];
+	/** Accessible name of the section. */
+	label: string;
+};
+
+/** Images per desktop row: the first row loads eagerly. */
+const ROW = 4;
+
+/** Short pause before the image moves, on zoom in and zoom out (s). */
+const ZOOM_DELAY = 0.15;
+
+/** Fade of the dimmed background (s). */
+const DIM_DURATION = 0.6;
+
+/*
+  `sizes` covers the zoomed size, not the thumbnail: the zoom scales the same
+  <img> with a transform, so it must already hold enough pixels for it (the
+  zoom stage is ~full width on mobile, ~3/4 on tablet, ~1/3 on desktop).
+*/
+const SIZES = "(min-width: 75em) 40vw, (min-width: 48em) 75vw, 100vw";
+
+/**
+ * Grid of photos (2 per row, 4 on desktop). Clicking one zooms it: the
+ * background dims to half, the page stops scrolling (like the open mobile
+ * menu) and, after a short pause, the photo glides to the center of the
+ * viewport and grows to fit it. Any click, on the photo or anywhere else, or
+ * Escape, sends it back to its place after the same pause.
+ *
+ * The zoom is a transform on the photo's button (`.frame`), relative to its
+ * own <li>, so the way back is always `x: 0, y: 0, scale: 1`. Its target is
+ * `.stage`, a fixed box laid out in CSS with the grid tokens, inside the
+ * dimming overlay. The state lives in `data-zoom` attributes ("open" /
+ * "closing") on the <li> and the section, written directly so a click never
+ * re-renders React; the CSS reads them for the stacking order, the cursors
+ * and the scroll lock.
+ *
+ * Photos fade up in batches as they scroll in, as in VideoGrid. The reveal
+ * animates the <img>, the zoom its button, so they never fight.
+ */
+export function ImageArchive({ images, label }: ImageArchiveProps) {
+	const sectionRef = useRef<HTMLElement>(null);
+	const listRef = useRef<HTMLUListElement>(null);
+	const overlayRef = useRef<HTMLDivElement>(null);
+	const stageRef = useRef<HTMLDivElement>(null);
+
+	useMotion(sectionRef, {
+		full: () => {
+			const items = childrenOf(listRef.current);
+			const imagesOf = (lis: Element[]) =>
+				lis.map((li) => li.querySelector(`.${styles.image}`));
+
+			gsap.set(imagesOf(items), { autoAlpha: 0, y: motion.y });
+
+			let isFirstBatch = true;
+			ScrollTrigger.batch(items, {
+				start: "top 90%",
+				once: true,
+				onEnter: (batch) => {
+					gsap.to(imagesOf(batch), {
+						autoAlpha: 1,
+						y: 0,
+						duration: motion.duration,
+						ease: motion.ease,
+						stagger: motion.stagger.items,
+						delay: isFirstBatch ? motion.afterHeader : 0,
+						clearProps: "opacity,visibility,transform",
+					});
+					isFirstBatch = false;
+				},
+			});
+		},
+	});
+
+	// Zoom. Listeners sit on the document because a click anywhere closes it.
+	useGSAP(
+		(_, contextSafe) => {
+			const section = sectionRef.current;
+			const list = listRef.current;
+			const overlay = overlayRef.current;
+			const stage = stageRef.current;
+			if (!section || !list || !overlay || !stage || !contextSafe) return;
+
+			/** The zoomed <li>, if any. */
+			let active: HTMLElement | null = null;
+
+			const frameOf = (li: HTMLElement) =>
+				li.querySelector<HTMLElement>(`.${styles.frame}`)!;
+
+			// Reduced motion: same states, no movement.
+			const speed = () =>
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
+
+			/** Transform that centers the <li>'s box on the stage, scaled to fit. */
+			const fit = (li: HTMLElement) => {
+				const from = li.getBoundingClientRect();
+				const to = stage.getBoundingClientRect();
+				return {
+					x: to.left + to.width / 2 - (from.left + from.width / 2),
+					y: to.top + to.height / 2 - (from.top + from.height / 2),
+					scale: Math.min(to.width / from.width, to.height / from.height),
+				};
+			};
+
+			const open = contextSafe((li: HTMLElement) => {
+				active = li;
+				const frame = frameOf(li);
+				const s = speed();
+				section.dataset.zoom = "open";
+				li.dataset.zoom = "open";
+				frame.setAttribute("aria-pressed", "true");
+
+				gsap.to(overlay, {
+					autoAlpha: 1,
+					duration: DIM_DURATION * s,
+					ease: "power2.out",
+					overwrite: true,
+				});
+
+				// Measured when the tween starts, after the pause: by then the scroll
+				// lock has stopped any Lenis glide that was still running.
+				let target: ReturnType<typeof fit> | undefined;
+				const to = () => (target ??= fit(li));
+				gsap.to(frame, {
+					x: () => to().x,
+					y: () => to().y,
+					scale: () => to().scale,
+					delay: ZOOM_DELAY * s,
+					duration: motion.duration * s,
+					ease: motion.ease,
+					overwrite: true,
+				});
+			});
+
+			const close = contextSafe(() => {
+				const li = active;
+				if (!li) return;
+				active = null;
+				const frame = frameOf(li);
+				const s = speed();
+				section.dataset.zoom = "closing";
+				li.dataset.zoom = "closing";
+				frame.setAttribute("aria-pressed", "false");
+
+				gsap.to(overlay, {
+					autoAlpha: 0,
+					delay: ZOOM_DELAY * s,
+					duration: DIM_DURATION * s,
+					ease: "power2.out",
+					overwrite: true,
+				});
+				gsap.to(frame, {
+					x: 0,
+					y: 0,
+					scale: 1,
+					delay: ZOOM_DELAY * s,
+					duration: motion.duration * s,
+					ease: motion.ease,
+					overwrite: true,
+					clearProps: "transform",
+					onComplete: () => {
+						delete li.dataset.zoom;
+						// Another photo may have opened meanwhile: keep its state.
+						if (!active) delete section.dataset.zoom;
+					},
+				});
+			});
+
+			const onClick = (event: MouseEvent) => {
+				if (active) {
+					close();
+					return;
+				}
+				const frame =
+					event.target instanceof Element &&
+					event.target.closest(`.${styles.frame}`);
+				const li = frame && list.contains(frame) && frame.closest("li");
+				if (li) open(li);
+			};
+
+			const onKeyDown = (event: KeyboardEvent) => {
+				if (event.key === "Escape") close();
+			};
+
+			// Keep the open photo fitted to the new viewport.
+			const onResize = contextSafe(() => {
+				if (active) gsap.set(frameOf(active), { ...fit(active), overwrite: true });
+			});
+
+			document.addEventListener("click", onClick);
+			document.addEventListener("keydown", onKeyDown);
+			window.addEventListener("resize", onResize);
+			return () => {
+				document.removeEventListener("click", onClick);
+				document.removeEventListener("keydown", onKeyDown);
+				window.removeEventListener("resize", onResize);
+			};
+		},
+		{ scope: sectionRef },
+	);
+
+	return (
+		<section
+			data-reveal
+			ref={sectionRef}
+			className={styles.section}
+			aria-label={label}
+		>
+			<ul ref={listRef} className={clsx("container", styles.list)}>
+				{images.map((image, index) => (
+					<li
+						key={`${image.src}-${index}`}
+						className={styles.item}
+					>
+						<button
+							type="button"
+							className={styles.frame}
+							aria-label={`Ampliar: ${image.alt}`}
+							aria-pressed={false}
+						>
+							<Image
+								className={styles.image}
+								src={image.src}
+								alt=""
+								width={image.width}
+								height={image.height}
+								sizes={SIZES}
+								loading={index < ROW ? "eager" : undefined}
+							/>
+						</button>
+					</li>
+				))}
+			</ul>
+
+			<div ref={overlayRef} className={styles.overlay} aria-hidden="true">
+				<div ref={stageRef} className={styles.stage} />
+			</div>
+		</section>
+	);
+}

@@ -119,4 +119,4 @@ export function childrenOf(el: Element | null) {
 	return gsap.utils.toArray<HTMLElement>(el?.children ?? []);
 }
 
-export { gsap, ScrollTrigger };
+export { gsap, ScrollTrigger, useGSAP };

@@ -18,7 +18,10 @@ import styles from "./SiteHeader.module.css";
   ("Obra" for original work, "Tienda" for the shop), so the nav never links
   to a 404.
 */
-const navLinks = [{ href: "/estudio", label: "Estudio" }] as const;
+const navLinks = [
+	{ href: "/estudio", label: "Estudio" },
+	{ href: "/archivo", label: "Archivo" },
+] as const;
 
 /* Inline nav from tablet up; below it, the "Menú" button. Matches 48em in
    SiteHeader.module.css. */
