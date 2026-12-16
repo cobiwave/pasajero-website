@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { clsx } from "clsx";
+import { cloudinaryLoader } from "@/app/_lib/cloudinary-loader";
 import {
 	childrenOf,
 	gsap,
@@ -14,12 +15,18 @@ import {
 import styles from "./ImageArchive.module.css";
 
 export type ArchiveImage = {
+	/**
+	 * Cloudinary delivery URL; `cloudinaryLoader` adds the size and format
+	 * for each srcset entry. The grid crops the photo to 2:3.
+	 */
 	src: string;
 	/** Describes the photo; also names its zoom button. */
 	alt: string;
-	/** Intrinsic size of the file, in px. The grid crops it to 2:3. */
+	/** Intrinsic size of the delivered photo, in px. */
 	width: number;
 	height: number;
+	/** Tiny base64 copy shown blurred while the photo loads. */
+	blurDataURL: string;
 };
 
 type ImageArchiveProps = {
@@ -251,11 +258,14 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 						>
 							<Image
 								className={styles.image}
+								loader={cloudinaryLoader}
 								src={image.src}
 								alt=""
 								width={image.width}
 								height={image.height}
 								sizes={SIZES}
+								placeholder="blur"
+								blurDataURL={image.blurDataURL}
 								loading={index < ROW ? "eager" : undefined}
 							/>
 						</button>
