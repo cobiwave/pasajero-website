@@ -119,6 +119,7 @@ export async function getArchiveImages(): Promise<ArchiveImage[]> {
 				width: landscape ? resource.height : resource.width,
 				height: landscape ? resource.width : resource.height,
 				blurDataURL: await blurDataURL(src),
+				landscape,
 			};
 		}),
 	);

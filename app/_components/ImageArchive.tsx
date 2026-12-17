@@ -27,6 +27,11 @@ export type ArchiveImage = {
 	height: number;
 	/** Tiny base64 copy shown blurred while the photo loads. */
 	blurDataURL: string;
+	/**
+	 * The original photo is landscape. Cloudinary delivers it rotated 90°
+	 * clockwise so it stands upright in the grid; the zoom turns it back.
+	 */
+	landscape: boolean;
 };
 
 type ImageArchiveProps = {
@@ -60,6 +65,22 @@ const DIM_DURATION = 0.6;
 */
 const SIZES = "(min-width: 75em) 40vw, (min-width: 48em) 75vw, 100vw";
 
+/*
+  A landscape photo zooms turned back to horizontal (tablet and desktop), so
+  its <img> grows to about the stage's height instead of its width.
+*/
+const LANDSCAPE_SIZES =
+	"(min-width: 75em) 60vw, (min-width: 48em) 75vw, 100vw";
+
+/**
+ * Where a zoomed landscape photo turns back to horizontal. On mobile it stays
+ * upright: the visitor can turn the phone instead.
+ */
+const ROTATE_QUERY = "(min-width: 48em)";
+
+/** Turn that undoes Cloudinary's `a_90` (deg). */
+const LANDSCAPE_ROTATION = -90;
+
 /**
  * Grid of photos (2 per row, 4 on desktop). Clicking one zooms it: the
  * background dims to half, the page stops scrolling (like the open mobile
@@ -68,7 +89,10 @@ const SIZES = "(min-width: 75em) 40vw, (min-width: 48em) 75vw, 100vw";
  * Escape, sends it back to its place after the same pause.
  *
  * The zoom is a transform on the photo's button (`.frame`), relative to its
- * own <li>, so the way back is always `x: 0, y: 0, scale: 1`. Its target is
+ * own <li>, so the way back is always `x: 0, y: 0, scale: 1, rotation: 0`.
+ * On tablet and desktop a landscape photo (`data-orientation="landscape"`
+ * on its <li>, from Cloudinary's size) also turns from upright in the grid
+ * to horizontal while it zooms, and back on close. Its target is
  * `.stage`, a fixed box laid out in CSS with the grid tokens, inside the
  * dimming overlay. The state lives in `data-zoom` attributes ("open" /
  * "closing") on the <li> and the section, written directly so a click never
@@ -131,14 +155,25 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 			const speed = () =>
 				window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
 
-			/** Transform that centers the <li>'s box on the stage, scaled to fit. */
+			/**
+			 * Transform that centers the <li>'s box on the stage, scaled to fit.
+			 * A landscape photo also turns back to horizontal on tablet and
+			 * desktop, so its box fits the stage with width and height swapped.
+			 */
 			const fit = (li: HTMLElement) => {
 				const from = li.getBoundingClientRect();
 				const to = stage.getBoundingClientRect();
+				const turn =
+					li.dataset.orientation === "landscape" &&
+					window.matchMedia(ROTATE_QUERY).matches;
+				const [width, height] = turn
+					? [from.height, from.width]
+					: [from.width, from.height];
 				return {
 					x: to.left + to.width / 2 - (from.left + from.width / 2),
 					y: to.top + to.height / 2 - (from.top + from.height / 2),
-					scale: Math.min(to.width / from.width, to.height / from.height),
+					scale: Math.min(to.width / width, to.height / height),
+					rotation: turn ? LANDSCAPE_ROTATION : 0,
 				};
 			};
 
@@ -165,6 +200,7 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 					x: () => to().x,
 					y: () => to().y,
 					scale: () => to().scale,
+					rotation: () => to().rotation,
 					delay: ZOOM_DELAY * s,
 					duration: ZOOM_DURATION * s,
 					ease: ZOOM_EASE,
@@ -193,6 +229,7 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 					x: 0,
 					y: 0,
 					scale: 1,
+					rotation: 0,
 					delay: ZOOM_DELAY * s,
 					duration: ZOOM_DURATION * s,
 					ease: ZOOM_EASE,
@@ -249,7 +286,11 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 		>
 			<ul ref={listRef} className={clsx("container", styles.list)}>
 				{images.map((image, index) => (
-					<li key={`${image.src}-${index}`} className={styles.item}>
+					<li
+						key={`${image.src}-${index}`}
+						className={styles.item}
+						data-orientation={image.landscape ? "landscape" : "portrait"}
+					>
 						<button
 							type="button"
 							className={styles.frame}
@@ -263,7 +304,7 @@ export function ImageArchive({ images, label }: ImageArchiveProps) {
 								alt=""
 								width={image.width}
 								height={image.height}
-								sizes={SIZES}
+								sizes={image.landscape ? LANDSCAPE_SIZES : SIZES}
 								placeholder="blur"
 								blurDataURL={image.blurDataURL}
 								loading={index < ROW ? "eager" : undefined}
