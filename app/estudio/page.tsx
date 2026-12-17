@@ -54,16 +54,6 @@ const oneOffProjects: Plan[] = [
 	},
 ];
 
-/*
-  Placeholder content: both showcases use the home page's loop until the real
-  clips exist. Drop each clip in /public/videos and point `src` (and `poster`)
-  at it.
-*/
-const placeholder = {
-	src: "/videos/placeholder.mp4",
-	poster: "/videos/placeholder.webp",
-};
-
 const showcases: ShowcaseProps[] = [
 	{
 		heading: "Video musical",
@@ -74,7 +64,8 @@ const showcases: ShowcaseProps[] = [
 				youtubeId: "O7Vcb10u-7M",
 				title:
 					"TIEMPO por NERO BARUTA | Antes de que vayas - El Tiempo que no estás - Ni terminamos ese vino",
-				...placeholder,
+				src: "/videos/nero-baruta/PREVIEW_VIDEO.mp4",
+				poster: "/videos/nero-baruta/PREVIEW_IMG.jpg",
 			},
 		],
 		testimonial: {
