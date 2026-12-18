@@ -51,15 +51,17 @@ const episodes: Episode[] = [
 	},
 	{
 		number: 5,
-		guest: "Invitado 5",
-		description: "TODO: quién es y de qué hablamos.",
-		youtubeId: "TODO-ep-5",
+		guest: "Nacho “222”",
+		description:
+			"PASAJERO vuelve con su episodio 5 junto a Nacho “222” — creador de tablas, artista, pintor, skater y surfista. Un viaje entre madera, arte y calle, con un mensaje que va mucho más allá del skate.",
+		youtubeId: "rW9gm1-gBNs",
 	},
 	{
 		number: 6,
-		guest: "Invitado 6",
-		description: "TODO: quién es y de qué hablamos.",
-		youtubeId: "TODO-ep-6",
+		guest: "Carlos “Wake” Carrera",
+		description:
+			"PASAJERO vuelve con el episodio 6 junto a Carlos “Wake” Carrera — artista, tatuador, DJ, skater y boxeador.",
+		youtubeId: "WINyN1Ax7no",
 	},
 ];
 
@@ -67,23 +69,21 @@ const episodes: Episode[] = [
    /estudio, counting from the top of the page. */
 const showcases: ShowcaseProps[] = [...episodes]
 	.sort((a, b) => b.number - a.number)
-	.map(
-		({ number, guest, description, youtubeId }, index) => ({
-			heading: guest,
-			eyebrow: `Ep. ${number}`,
-			description,
-			videos: [
-				{
-					youtubeId,
-					// The YouTube title, as the link's accessible name.
-					title: `${guest} | PASAJERO | Ep. ${number}`,
-					src: `/videos/entrevistas/ep-${number}/PREVIEW_VIDEO.mp4`,
-					poster: `/videos/entrevistas/ep-${number}/PREVIEW_IMG.webp`,
-				},
-			],
-			inverted: index % 2 === 1,
-		}),
-	);
+	.map(({ number, guest, description, youtubeId }, index) => ({
+		heading: guest,
+		eyebrow: `Ep. ${number}`,
+		description,
+		videos: [
+			{
+				youtubeId,
+				// The YouTube title, as the link's accessible name.
+				title: `${guest} | PASAJERO | Ep. ${number}`,
+				src: `/videos/entrevistas/ep-${number}/PREVIEW_VIDEO.mp4`,
+				poster: `/videos/entrevistas/ep-${number}/PREVIEW_IMG.webp`,
+			},
+		],
+		inverted: index % 2 === 1,
+	}));
 
 export default function EntrevistasPage() {
 	return (
