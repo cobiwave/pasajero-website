@@ -19,9 +19,7 @@ function isSigned(body: string, timestamp: string, signature: string) {
 				.update(body + timestamp + secret)
 				.digest("hex"),
 		);
-		return (
-			expected.length === given.length && timingSafeEqual(expected, given)
-		);
+		return expected.length === given.length && timingSafeEqual(expected, given);
 	});
 }
 

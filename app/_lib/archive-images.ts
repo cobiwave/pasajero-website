@@ -114,8 +114,7 @@ export async function getArchiveImages(): Promise<ArchiveImage[]> {
 				: resource.secure_url;
 			return {
 				src,
-				alt:
-					resource.context?.custom?.alt ?? `Foto de archivo ${index + 1}`,
+				alt: resource.context?.custom?.alt ?? `Foto de archivo ${index + 1}`,
 				width: landscape ? resource.height : resource.width,
 				height: landscape ? resource.width : resource.height,
 				blurDataURL: await blurDataURL(src),

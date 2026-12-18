@@ -13,41 +13,45 @@ const MAX_COLUMNS = 12;
   remembered in localStorage across reloads.
 */
 export function GridOverlay() {
-  useEffect(() => {
-    const root = document.documentElement;
+	useEffect(() => {
+		const root = document.documentElement;
 
-    const setVisible = (visible: boolean) => {
-      root.toggleAttribute("data-grid-overlay", visible);
-      try {
-        localStorage.setItem(STORAGE_KEY, visible ? "1" : "0");
-      } catch {}
-    };
+		const setVisible = (visible: boolean) => {
+			root.toggleAttribute("data-grid-overlay", visible);
+			try {
+				localStorage.setItem(STORAGE_KEY, visible ? "1" : "0");
+			} catch {}
+		};
 
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === "1") setVisible(true);
-    } catch {}
+		try {
+			if (localStorage.getItem(STORAGE_KEY) === "1") setVisible(true);
+		} catch {}
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "g" || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement;
-      if (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) {
-        return;
-      }
-      setVisible(!root.hasAttribute("data-grid-overlay"));
-    };
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key !== "g" || event.metaKey || event.ctrlKey || event.altKey)
+				return;
+			const target = event.target as HTMLElement;
+			if (
+				target.isContentEditable ||
+				["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+			) {
+				return;
+			}
+			setVisible(!root.hasAttribute("data-grid-overlay"));
+		};
 
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      root.removeAttribute("data-grid-overlay");
-    };
-  }, []);
+		window.addEventListener("keydown", onKeyDown);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown);
+			root.removeAttribute("data-grid-overlay");
+		};
+	}, []);
 
-  return (
-    <div className={clsx("container", styles.overlay)} aria-hidden="true">
-      {Array.from({ length: MAX_COLUMNS }, (_, i) => (
-        <div key={i} className={styles.column} />
-      ))}
-    </div>
-  );
+	return (
+		<div className={clsx("container", styles.overlay)} aria-hidden="true">
+			{Array.from({ length: MAX_COLUMNS }, (_, i) => (
+				<div key={i} className={styles.column} />
+			))}
+		</div>
+	);
 }

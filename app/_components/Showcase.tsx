@@ -109,7 +109,10 @@ export function Showcase({
 
 			{/* Outside .videos: the reveal transforms its children, and a
 			    transformed ancestor would break the tooltip's position: fixed. */}
-			<CursorTooltip containerRef={videosRef} targetSelector={`.${styles.link}`}>
+			<CursorTooltip
+				containerRef={videosRef}
+				targetSelector={`.${styles.link}`}
+			>
 				YouTube
 			</CursorTooltip>
 		</section>

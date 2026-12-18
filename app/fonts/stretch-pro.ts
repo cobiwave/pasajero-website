@@ -5,9 +5,9 @@ import localFont from "next/font/local";
   "PASAJERO" wordmark in SiteHeader; loaded there, not in the root layout.
 */
 export const stretchPro = localFont({
-  src: "./StretchPro.otf",
-  weight: "400",
-  style: "normal",
-  variable: "--font-stretch-pro",
-  display: "swap",
+	src: "./StretchPro.otf",
+	weight: "400",
+	style: "normal",
+	variable: "--font-stretch-pro",
+	display: "swap",
 });

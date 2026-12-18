@@ -69,8 +69,7 @@ const SIZES = "(min-width: 75em) 40vw, (min-width: 48em) 75vw, 100vw";
   A landscape photo zooms turned back to horizontal (tablet and desktop), so
   its <img> grows to about the stage's height instead of its width.
 */
-const LANDSCAPE_SIZES =
-	"(min-width: 75em) 60vw, (min-width: 48em) 75vw, 100vw";
+const LANDSCAPE_SIZES = "(min-width: 75em) 60vw, (min-width: 48em) 75vw, 100vw";
 
 /**
  * Where a zoomed landscape photo turns back to horizontal. On mobile it stays
