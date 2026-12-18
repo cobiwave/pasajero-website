@@ -16,9 +16,9 @@ type Episode = {
 
 /*
   One entry per episode; add new ones at the end. The page sorts them by
-  `number`, newest first, so the array order doesn't matter. The preview of episode N lives in
-  /public/videos/entrevistas/ep-N/ (PREVIEW_VIDEO.mp4 + PREVIEW_IMG.webp).
-  TODO: replace the placeholder guests, descriptions and YouTube IDs.
+  `number`, newest first, so the array order doesn't matter. The preview of
+  episode N lives in /public/videos/entrevistas/ep-N/ (PREVIEW_VIDEO.mp4 +
+  PREVIEW_IMG.webp).
 */
 const episodes: Episode[] = [
 	{
