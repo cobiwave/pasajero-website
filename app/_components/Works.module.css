@@ -1,0 +1,12 @@
+/* Same rhythm as Section.module.css .section, but not a .container: each
+   Showcase inside is one. */
+.works {
+	display: grid;
+	row-gap: calc(var(--grid-gutter) * 2);
+	padding-block: calc(var(--space-section) / 2);
+}
+
+.showcases {
+	display: grid;
+	row-gap: calc(var(--space-section) / 2);
+}

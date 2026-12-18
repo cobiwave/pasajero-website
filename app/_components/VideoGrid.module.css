@@ -1,0 +1,199 @@
+/*
+  Staggered video previews, in cycles of 4 items (left · right · left · right).
+
+  Mobile and tablet: one item per row, alternating sides.
+  Desktop: items sit on a grid of short fixed rows and span several of them,
+  so a right-hand video starts before the left-hand one above it ends.
+
+  Every item sets two custom properties for its caption:
+  --span         columns the video spans at the current breakpoint
+  --caption-col  columns from the video's left edge to the caption's start
+  The caption's start offset is derived from them, so it lands on a grid
+  column line inside the video whenever the title fits from there.
+
+  Nothing above the caption may create a stacking context (no transform,
+  opacity, filter or z-index on .item / .link): the caption's
+  mix-blend-mode must blend with the page background, not with a transparent
+  group, or it turns white on white outside the video.
+*/
+
+/* Query container, so the desktop row size can use cqw without counting the
+   scrollbar the way vw would. */
+.section {
+	container-type: inline-size;
+}
+
+.list {
+	/* Full-bleed like the header: the videos use the whole viewport width. */
+	max-width: none;
+	row-gap: 8rem;
+	padding-block: calc(var(--space-section) / 2) var(--space-section);
+
+	@media (width >= 48em) {
+		row-gap: 12rem;
+	}
+
+	@media (width >= 75em) {
+		row-gap: 0;
+		/* 0.6 of a column width: scales with the viewport, like the videos. */
+		grid-auto-rows: calc(
+			(100cqw - 2 * var(--grid-margin) - 11 * var(--grid-gutter)) / 12 * 0.6
+		);
+	}
+}
+
+/* --- Placement: mobile (4 columns) --- */
+.item {
+	&:nth-child(4n + 1) {
+		grid-column: 1 / span 3;
+		--span: 3;
+		--caption-col: 1;
+	}
+
+	&:nth-child(4n + 2) {
+		grid-column: 3 / span 2;
+		--span: 2;
+		--caption-col: 0;
+	}
+
+	&:nth-child(4n + 3) {
+		grid-column: 1 / -1;
+		--span: 4;
+		--caption-col: 2;
+	}
+
+	&:nth-child(4n + 4) {
+		grid-column: 2 / span 3;
+		--span: 3;
+		--caption-col: 1;
+	}
+
+	/* --- Tablet (8 columns) --- */
+	@media (width >= 48em) {
+		&:nth-child(4n + 1) {
+			grid-column: 1 / span 5;
+			--span: 5;
+			--caption-col: 2;
+		}
+
+		&:nth-child(4n + 2) {
+			grid-column: 4 / span 5;
+			--span: 5;
+			--caption-col: 1;
+		}
+
+		&:nth-child(4n + 3) {
+			grid-column: 1 / span 6;
+			--span: 6;
+			--caption-col: 3;
+		}
+
+		&:nth-child(4n + 4) {
+			grid-column: 3 / span 6;
+			--span: 6;
+			--caption-col: 1;
+		}
+	}
+
+	/* --- Desktop (12 columns): each cycle takes 20 rows. --cycle is set
+	   inline by VideoGrid.tsx. --- */
+	@media (width >= 75em) {
+		align-self: start;
+
+		&:nth-child(4n + 1) {
+			grid-column: 2 / span 4;
+			grid-row: calc(var(--cycle) * 20 + 1) / span 5;
+			--span: 4;
+			--caption-col: 2;
+		}
+
+		&:nth-child(4n + 2) {
+			grid-column: 7 / span 6;
+			grid-row: calc(var(--cycle) * 20 + 4) / span 7;
+			--span: 6;
+			--caption-col: 1;
+		}
+
+		&:nth-child(4n + 3) {
+			grid-column: 1 / span 5;
+			grid-row: calc(var(--cycle) * 20 + 11) / span 6;
+			--span: 5;
+			--caption-col: 3;
+		}
+
+		&:nth-child(4n + 4) {
+			grid-column: 8 / span 5;
+			grid-row: calc(var(--cycle) * 20 + 15) / span 6;
+			--span: 5;
+			--caption-col: 1;
+		}
+	}
+}
+
+.link {
+	position: relative;
+	display: block;
+
+	&:focus-visible {
+		outline: 2px solid var(--color-fg);
+		outline-offset: 4px;
+	}
+}
+
+.video {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	/* Shows until the poster loads. */
+	background: var(--color-placeholder);
+}
+
+/*
+  White + difference: reads dark on the page background and inverts the
+  footage where it overlaps the video. At rest it straddles the bottom edge.
+
+  --caption-shift is the scroll parallax, in % of the caption's own height:
+  VideoGrid.tsx scrubs it from positive (below the video) to negative (inside
+  it) as the item crosses the viewport, so the caption slides across the edge.
+  Without JS or with reduced motion it stays 0 and the caption straddles.
+*/
+.caption {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	display: flex;
+	translate: 0 calc(50% + var(--caption-shift, 0%));
+	font-size: var(--fs-lead);
+	font-weight: 500;
+	line-height: var(--lh-tight);
+	letter-spacing: -0.04em;
+	color: var(--color-on-media);
+	mix-blend-mode: difference;
+}
+
+/*
+  Start offset as a shrinkable spacer: the title starts on its column line
+  when it fits from there; when it doesn't, the spacer gives way and the
+  title slides left until it ends on the video's right edge, so it never
+  breaks inside a word (the global `overflow-wrap: break-word` would) or
+  overflows the video. Only a title wider than the whole video wraps, between
+  words.
+*/
+.caption::before {
+	content: "";
+	flex: 0 1 calc(var(--caption-col) * (100% + var(--grid-gutter)) / var(--span));
+}
+
+/* Large variant (the default; captionSize: "small" opts out): heading size, like a page title. */
+.captionLarge {
+	font-size: var(--fs-heading);
+}
+
+/* The reveal animates this, not .caption: .caption already uses `translate`
+   for its position and parallax, and transforms need a block box. */
+.captionText {
+	display: block;
+	flex: none;
+	max-width: 100%;
+}

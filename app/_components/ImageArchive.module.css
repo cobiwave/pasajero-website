@@ -1,0 +1,109 @@
+/*
+  Photo archive: uniform grid of 2:3 photos, 2 per row (mobile and tablet)
+  and 4 on desktop. Full-bleed, with the header's side margin, so the first
+  column lines up with the wordmark.
+
+  Zoom (see ImageArchive.tsx): `data-zoom` is "open" or "closing" on the
+  zoomed <li> and on the section. Stacking order, bottom to top: the other
+  photos · .overlay (z 1) · the zoomed <li> (z 2-3) · SiteHeader (z 10), so
+  the header stays sharp and usable above the dimmed page.
+*/
+
+.list {
+	max-width: none;
+	padding-inline: var(--header-margin);
+	padding-block-end: var(--grid-gutter);
+	row-gap: var(--grid-gutter);
+}
+
+.item {
+	grid-column: span 2;
+
+	@media (width >= 48em) {
+		grid-column: span 4;
+	}
+
+	@media (width >= 75em) {
+		grid-column: span 3;
+	}
+
+	/* Above the overlay while zoomed and on the way back. A photo opening
+	   while another one still returns goes on top. */
+	&[data-zoom] {
+		position: relative;
+		z-index: 2;
+	}
+
+	&[data-zoom="open"] {
+		z-index: 3;
+	}
+}
+
+/* The zoom button; GSAP transforms it from its center. */
+.frame {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	color: inherit;
+	background: none;
+	cursor: zoom-in;
+	-webkit-tap-highlight-color: transparent;
+
+	[data-zoom="open"] > & {
+		cursor: zoom-out;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-fg);
+		outline-offset: 4px;
+	}
+}
+
+.image {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	/* Shows until the file loads. */
+	background: var(--color-placeholder);
+}
+
+/*
+  Dims the page to half while a photo is zoomed; GSAP fades it with
+  autoAlpha. It only catches the pointer while open (so the cursor reads
+  "zoom out" everywhere); on the way back clicks pass through to the photos.
+*/
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	background: color-mix(in srgb, var(--color-bg) 50%, transparent);
+	cursor: zoom-out;
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+
+	.section[data-zoom="open"] & {
+		pointer-events: auto;
+	}
+}
+
+/* Box the zoomed photo fits in: clear of the header, with the same
+   margin at the bottom and the header's side margin. Never painted. */
+.stage {
+	position: absolute;
+	inset: var(--header-height) var(--header-margin);
+}
+
+/* Stop the page from scrolling while zoomed, like the open mobile menu
+   (Lenis pauses through autoToggle). */
+:global(html):has(.section[data-zoom]) {
+	overflow: hidden;
+}
+
+/* Clicking anywhere closes the zoom, header included. */
+:global(html):has(.section[data-zoom="open"]) {
+	cursor: zoom-out;
+}

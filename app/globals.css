@@ -14,6 +14,12 @@
 
 	/* Spacing */
 	--space-section: 9.6rem;
+	/* SiteHeader height, the same at every breakpoint. The mobile menu's top
+	   bar reuses it to line up, and the ImageArchive zoom keeps clear of it. */
+	--header-height: 6.4rem;
+	/* SiteHeader side padding: tighter than --grid-margin, so the wordmark sits
+	   near the viewport edge. Same at every breakpoint. */
+	--header-margin: 2.5rem;
 
 	/* Type scale */
 	--fs-caption: 1.2rem;
@@ -88,6 +94,9 @@ html {
 	font-size: 62.5%;
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+	/* The site header is sticky: keep anchor targets and focused elements
+	   from scrolling underneath it. */
+	scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -185,6 +194,19 @@ video {
 	margin-inline: -0.1em;
 	padding-block-end: 0.1em;
 	margin-block-end: -0.1em;
+}
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
 }
 
 /*

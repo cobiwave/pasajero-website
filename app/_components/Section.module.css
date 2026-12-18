@@ -1,0 +1,39 @@
+/*
+  Shared chrome for content sections (e.g. the /estudio page): vertical
+  rhythm and the h2 + lead header. Components combine these classes with
+  their own module.
+*/
+
+/* Half of --space-section on each side, so adjacent sections end up a full
+   --space-section apart. */
+.section {
+	padding-block: calc(var(--space-section) / 2);
+	row-gap: calc(var(--grid-gutter) * 2);
+}
+
+.header {
+	row-gap: var(--grid-gutter);
+}
+
+.heading {
+	grid-column: 1 / -1;
+	font-size: var(--fs-heading);
+	font-weight: 500;
+	line-height: var(--lh-tight);
+	letter-spacing: -0.03em;
+	word-spacing: 0.08em;
+}
+
+.lead {
+	grid-column: 1 / -1;
+	font-size: var(--fs-body);
+	line-height: var(--lh-body);
+
+	@media (width >= 48em) {
+		grid-column: 1 / span 6;
+	}
+
+	@media (width >= 75em) {
+		grid-column: 1 / span 7;
+	}
+}

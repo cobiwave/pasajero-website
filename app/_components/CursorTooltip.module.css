@@ -1,0 +1,35 @@
+/*
+  Black pill pinned to the cursor. CursorTooltip.tsx moves it with
+  `transform: translate(clientX, clientY)`; the margin offsets it below and
+  to the right of the pointer so it doesn't sit under the arrow.
+*/
+.tooltip {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 20;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 1.6rem 0 0 1.6rem;
+	padding: 0.8rem 1.8rem;
+	border-radius: 999px;
+	font-size: var(--fs-caption);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--color-on-media);
+	background: var(--color-fg);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+
+	&[data-visible] {
+		opacity: 1;
+	}
+
+	& svg {
+		width: 0.6em;
+		height: 0.6em;
+	}
+}

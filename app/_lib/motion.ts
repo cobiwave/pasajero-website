@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import type { LenisOptions } from "lenis";
 import type { RefObject } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
@@ -22,7 +23,28 @@ export const motion = {
 		words: 0.08,
 		items: 0.1,
 	},
+	afterHeader: 0.5,
 } as const;
+
+/**
+ * Lenis options for the site-wide smooth scroll (see SmoothScroll). The wheel
+ * glides on the same curve as the reveals (expo.out over `motion.duration`):
+ * the classic Lenis/Awwwards feel. Touch keeps native scrolling (the default
+ * `syncTouch: false`), which is smoother and cheaper on phones than emulating it.
+ */
+export const smoothScroll = {
+	duration: motion.duration,
+	easing: gsap.parseEase(motion.ease),
+	/** Driven by gsap.ticker instead, so Lenis and ScrollTrigger share one frame. */
+	autoRaf: false,
+	/** Same-page #hash links glide too, honoring `scroll-padding-top`. */
+	anchors: true,
+	/** Pauses while <html> is overflow: hidden (the open mobile menu). */
+	autoToggle: true,
+	/** Drops leftover inertia when a link changes route. */
+	stopInertiaOnNavigate: true,
+	// Reduced motion: Lenis honors it by default (`respectReducedMotion`).
+} satisfies LenisOptions;
 
 type MotionOptions = {
 	/** Runs when the user has no reduced-motion preference. */
@@ -97,4 +119,4 @@ export function childrenOf(el: Element | null) {
 	return gsap.utils.toArray<HTMLElement>(el?.children ?? []);
 }
 
-export { gsap };
+export { gsap, ScrollTrigger, useGSAP };

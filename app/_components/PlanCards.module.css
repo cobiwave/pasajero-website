@@ -1,0 +1,60 @@
+/*
+  1 card per row on mobile, 2 on tablet, 4 on desktop. Each card is a rows
+  subgrid (name · price · includes), so names that wrap don't knock the
+  prices of a row out of line.
+*/
+.cards {
+	row-gap: calc(var(--grid-gutter) * 2);
+}
+
+.card {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-row: span 3;
+	grid-template-rows: subgrid;
+	/* Tighter than the gap between cards. */
+	row-gap: var(--grid-gutter);
+	padding-block-start: var(--grid-gutter);
+	border-block-start: 1px solid var(--color-fg);
+
+	@media (width >= 48em) {
+		grid-column: span 4;
+	}
+
+	@media (width >= 75em) {
+		grid-column: span 3;
+	}
+}
+
+.name {
+	font-size: var(--fs-lead);
+	font-weight: 500;
+	line-height: var(--lh-snug);
+}
+
+.price {
+	line-height: var(--lh-snug);
+}
+
+.meta {
+	font-size: var(--fs-body);
+	color: var(--color-muted);
+}
+
+.amount {
+	font-size: var(--fs-heading);
+	font-weight: 500;
+	line-height: var(--lh-tight);
+	letter-spacing: -0.03em;
+}
+
+.includes {
+	align-self: start;
+	font-size: var(--fs-body);
+	line-height: var(--lh-body);
+
+	& li {
+		padding-block: calc(var(--grid-gutter) / 2);
+		border-block-start: 1px solid var(--color-line);
+	}
+}
