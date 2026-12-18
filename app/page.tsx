@@ -3,8 +3,8 @@ import { VideoGrid, type VideoPreview } from "./_components/VideoGrid";
 /*
   Placeholder content: every preview uses the same loop until the real clips
   exist. Drop each clip in /public/videos and point `src` (and `poster`) at it.
-  `captionSize` is set by hand on a few items for now; it will become an
-  authorable field once the videos come from Payload CMS.
+  Captions are large by default; set `captionSize: "small"` on an item to
+  shrink it. It will become an authorable field once the videos come from Payload CMS.
 */
 const placeholder = {
 	src: "/videos/placeholder.mp4",
@@ -13,26 +13,41 @@ const placeholder = {
 
 const videos: VideoPreview[] = [
 	{
-		title: "Tiempo",
-		youtubeId: "O7Vcb10u-7M",
-		captionSize: "large",
-		...placeholder,
-	},
-	{ title: "Leoylan", youtubeId: "8PNkJbSEhr4", ...placeholder },
-	{ title: "Tiempo", youtubeId: "O7Vcb10u-7M", ...placeholder },
-	{
-		title: "Leoylan",
-		youtubeId: "8PNkJbSEhr4",
-		captionSize: "large",
-		...placeholder,
+		title: "REUNIÓN",
+		youtubeId: "57-bVPrPZt8",
+		src: "/videos/reunion/PREVIEW_VIDEO.mp4",
+		poster: "/videos/reunion/PREVIEW_IMG.webp",
 	},
 	{
-		title: "Tiempo",
-		youtubeId: "O7Vcb10u-7M",
-		captionSize: "large",
-		...placeholder,
+		title: "VIAJERO",
+		youtubeId: "mYXHtcN0yiY",
+		src: "/videos/viajero/PREVIEW_VIDEO.mp4",
+		poster: "/videos/viajero/PREVIEW_IMG.webp",
 	},
-	{ title: "Leoylan", youtubeId: "8PNkJbSEhr4", ...placeholder },
+	{
+		title: "REWIND",
+		youtubeId: "ARjwoqnlPvc",
+		src: "/videos/rewind/PREVIEW_VIDEO.mp4",
+		poster: "/videos/rewind/PREVIEW_IMG.webp",
+	},
+	{
+		title: "RAÍCES",
+		youtubeId: "2VXsfjRqW1I",
+		src: "/videos/raices/PREVIEW_VIDEO.mp4",
+		poster: "/videos/raices/PREVIEW_IMG.webp",
+	},
+	{
+		title: "ALMA DO MAR",
+		youtubeId: "g3f-LC6mlbM",
+		src: "/videos/alma-do-mar/PREVIEW_VIDEO.mp4",
+		poster: "/videos/alma-do-mar/PREVIEW_IMG.webp",
+	},
+	{
+		title: "CONEXIONES",
+		youtubeId: "xmQs5HwChZA",
+		src: "/videos/conexiones/PREVIEW_VIDEO.mp4",
+		poster: "/videos/conexiones/PREVIEW_IMG.webp",
+	},
 ];
 
 export default function Home() {
