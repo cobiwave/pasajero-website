@@ -1,16 +1,11 @@
 import { VideoGrid, type VideoPreview } from "./_components/VideoGrid";
 
 /*
-  Placeholder content: every preview uses the same loop until the real clips
-  exist. Drop each clip in /public/videos and point `src` (and `poster`) at it.
-  Captions are large by default; set `captionSize: "small"` on an item to
-  shrink it. It will become an authorable field once the videos come from Payload CMS.
+  Each preview lives in /public/videos/<slug>/ (PREVIEW_VIDEO.mp4 +
+  PREVIEW_IMG.webp). Captions are large by default; set
+  `captionSize: "small"` on an item to shrink it. It will become an
+  authorable field once the videos come from Payload CMS.
 */
-const placeholder = {
-	src: "/videos/placeholder.mp4",
-	poster: "/videos/placeholder.webp",
-};
-
 const videos: VideoPreview[] = [
 	{
 		title: "REUNIÓN",
