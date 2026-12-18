@@ -20,6 +20,7 @@ import styles from "./SiteHeader.module.css";
 */
 const navLinks = [
 	{ href: "/estudio", label: "Estudio" },
+	{ href: "/entrevistas", label: "Entrevistas" },
 	{ href: "/archivo", label: "Archivo" },
 ] as const;
 

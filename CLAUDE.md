@@ -30,7 +30,7 @@ Commit messages must follow [Conventional Commits](https://www.conventionalcommi
 
 ## Architecture
 
-This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: the home page (`/`, a staggered grid of looping video previews that link to YouTube), `/estudio` (services and pricing page) and `/archivo` (a photo archive grid with click-to-zoom). The whole site is in Spanish (`lang="es"` on `<html>`). Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
+This is a portfolio site ("PASAJERO STUDIO") built on the App Router in `app/`: the home page (`/`, a staggered grid of looping video previews that link to YouTube), `/estudio` (services and pricing page), `/entrevistas` (the PASAJERO interview series: one `Showcase` per episode, without testimonial, through `Works` with an h1; previews under `public/videos/entrevistas/ep-N/`) and `/archivo` (a photo archive grid with click-to-zoom). The whole site is in Spanish (`lang="es"` on `<html>`). Styling is plain CSS: global tokens in `app/globals.css`, plus CSS Modules per component in `app/_components/`. There is no Tailwind. The `@/*` path alias maps to the repo root.
 
 ### File organization
 

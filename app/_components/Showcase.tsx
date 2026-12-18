@@ -15,10 +15,12 @@ import styles from "./Showcase.module.css";
 
 export type ShowcaseProps = {
 	heading: string;
+	/** Small line above the heading, part of it for screen readers (e.g. "Ep. 1"). */
+	eyebrow?: string;
 	description: string;
 	/** Muted loop preview that links out to the full video on YouTube. */
 	videos: [VideoPreview];
-	testimonial: { quote: string; author: string; role?: string };
+	testimonial?: { quote: string; author: string; role?: string };
 	/** Desktop: video on the right, text on the left. Default false. */
 	inverted?: boolean;
 	/** Heading level for `heading`, to fit the surrounding outline. */
@@ -27,11 +29,12 @@ export type ShowcaseProps = {
 
 /**
  * Two-column work sample: a looping preview (linking to YouTube) on one side,
- * description + testimonial on the other. `inverted` only swaps the grid columns, so the DOM, reading and
+ * description (+ optional testimonial) on the other. `inverted` only swaps the grid columns, so the DOM, reading and
  * tab order stay the same (video, then text) in both variants.
  */
 export function Showcase({
 	heading,
+	eyebrow,
 	description,
 	videos,
 	testimonial,
@@ -86,19 +89,22 @@ export function Showcase({
 
 			<div ref={textRef} className={clsx("subgrid", styles.text)}>
 				<Heading id={headingId} className={styles.heading}>
+					{eyebrow && <span className={styles.eyebrow}>{eyebrow} </span>}
 					{heading}
 				</Heading>
 				<p className={styles.description}>{description}</p>
 
-				<figure className={styles.testimonial}>
-					<blockquote className={styles.quote}>
-						<p>{testimonial.quote}</p>
-					</blockquote>
-					<figcaption className={styles.caption}>
-						{testimonial.author}
-						{testimonial.role && `, ${testimonial.role}`}
-					</figcaption>
-				</figure>
+				{testimonial && (
+					<figure className={styles.testimonial}>
+						<blockquote className={styles.quote}>
+							<p>{testimonial.quote}</p>
+						</blockquote>
+						<figcaption className={styles.caption}>
+							{testimonial.author}
+							{testimonial.role && `, ${testimonial.role}`}
+						</figcaption>
+					</figure>
+				)}
 			</div>
 
 			{/* Outside .videos: the reveal transforms its children, and a

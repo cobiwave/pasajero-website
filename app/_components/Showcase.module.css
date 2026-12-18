@@ -79,6 +79,15 @@
 	line-height: var(--lh-snug);
 }
 
+/* Own line above the heading text, in the caption style. */
+.eyebrow {
+	display: block;
+	margin-block-end: calc(var(--grid-gutter) / 2);
+	font-size: var(--fs-caption);
+	font-weight: 400;
+	color: var(--color-muted);
+}
+
 .description {
 	font-size: var(--fs-body);
 	line-height: var(--lh-body);

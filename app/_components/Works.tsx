@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import {
 	motion,
 	revealTimeline,
@@ -13,13 +13,24 @@ import styles from "./Works.module.css";
 
 type WorksProps = {
 	showcases: ShowcaseProps[];
+	/** Section title. Default "Trabajos". */
+	heading?: string;
+	/** "h1" when the list is the whole page; the Showcases then use h2. */
+	headingLevel?: "h1" | "h2";
 };
 
 /**
- * "Trabajos": an h2 followed by full-width Showcase blocks. Each Showcase is
- * its own .container, so this wrapper is not one; only the header is.
+ * A heading ("Trabajos" by default) followed by full-width Showcase blocks.
+ * Each Showcase is its own .container, so this wrapper is not one; only the
+ * header is.
  */
-export function Works({ showcases }: WorksProps) {
+export function Works({
+	showcases,
+	heading = "Trabajos",
+	headingLevel: Heading = "h2",
+}: WorksProps) {
+	const headingId = useId();
+	const showcaseHeadingLevel = Heading === "h1" ? "h2" : "h3";
 	const headerRef = useRef<HTMLDivElement>(null);
 	const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -36,16 +47,20 @@ export function Works({ showcases }: WorksProps) {
 	});
 
 	return (
-		<section className={styles.works} aria-labelledby="trabajos-title">
+		<section className={styles.works} aria-labelledby={headingId}>
 			<div data-reveal ref={headerRef} className="container">
-				<h2 ref={headingRef} id="trabajos-title" className={section.heading}>
-					Trabajos
-				</h2>
+				<Heading ref={headingRef} id={headingId} className={section.heading}>
+					{heading}
+				</Heading>
 			</div>
 
 			<div className={styles.showcases}>
 				{showcases.map((showcase) => (
-					<Showcase key={showcase.heading} {...showcase} />
+					<Showcase
+						key={showcase.heading}
+						headingLevel={showcaseHeadingLevel}
+						{...showcase}
+					/>
 				))}
 			</div>
 		</section>
