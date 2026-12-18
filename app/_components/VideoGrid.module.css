@@ -185,7 +185,7 @@
 	flex: 0 1 calc(var(--caption-col) * (100% + var(--grid-gutter)) / var(--span));
 }
 
-/* Large variant (captionSize: "large"): heading size, like a page title. */
+/* Large variant (the default; captionSize: "small" opts out): heading size, like a page title. */
 .captionLarge {
 	font-size: var(--fs-heading);
 }

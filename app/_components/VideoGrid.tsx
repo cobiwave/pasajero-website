@@ -13,13 +13,13 @@ import { CursorTooltip } from "./CursorTooltip";
 import { LoopVideo } from "./LoopVideo";
 import styles from "./VideoGrid.module.css";
 
-/** Caption size variants; `small` is the default. */
+/** Caption size variants; `large` is the default. */
 export type CaptionSize = "small" | "large";
 
 export type VideoPreview = {
 	/** Caption shown over the preview; also the link's accessible name. */
 	title: string;
-	/** Caption size: `small` (lead, default) or `large` (heading). */
+	/** Caption size: `large` (heading, default) or `small` (lead). */
 	captionSize?: CaptionSize;
 	/** YouTube video ID (the `v=` value in a watch URL) the preview links to. */
 	youtubeId: string;
@@ -152,7 +152,7 @@ export function VideoGrid({ videos, label }: VideoGridProps) {
 							<h2
 								className={clsx(
 									styles.caption,
-									video.captionSize === "large" && styles.captionLarge,
+									video.captionSize !== "small" && styles.captionLarge,
 								)}
 							>
 								<span className={styles.captionText}>
