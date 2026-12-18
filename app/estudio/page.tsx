@@ -65,7 +65,7 @@ const showcases: ShowcaseProps[] = [
 				title:
 					"TIEMPO por NERO BARUTA | Antes de que vayas - El Tiempo que no estás - Ni terminamos ese vino",
 				src: "/videos/nero-baruta/PREVIEW_VIDEO.mp4",
-				poster: "/videos/nero-baruta/PREVIEW_IMG.jpg",
+				poster: "/videos/nero-baruta/PREVIEW_IMG.webp",
 			},
 		],
 		testimonial: {
@@ -84,7 +84,7 @@ const showcases: ShowcaseProps[] = [
 				youtubeId: "8PNkJbSEhr4",
 				title: "Leoylan Montesinos | PASAJERO | BODYBOARD",
 				src: "/videos/leoylan/PREVIEW_VIDEO.mp4",
-				poster: "/videos/leoylan/PREVIEW_IMG.jpg",
+				poster: "/videos/leoylan/PREVIEW_IMG.webp",
 			},
 		],
 		testimonial: {
