@@ -2,7 +2,7 @@
 
 Sitio web de PASAJERO STUDIO: https://www.pasajero.studio
 
-Está hecho con Next.js y React. Los videos de la home se administran con [Payload CMS](https://payloadcms.com), que guarda los datos en Neon (Postgres) y los archivos en Vercel Blob. Las fotos de `/archivo` vienen de Cloudinary.
+Está hecho con Next.js y React. Los videos de la home y las entrevistas se administran con [Payload CMS](https://payloadcms.com), que guarda los datos en Neon (Postgres) y los archivos en Vercel Blob. Las fotos de `/archivo` vienen de Cloudinary.
 
 ## Empezar
 
@@ -35,8 +35,9 @@ No uses en local los valores de producción: lo que cambies probando cambiaría 
 ## Editar el contenido
 
 - **Videos de la home:** en https://www.pasajero.studio/admin, sin tocar código. Arrastra las filas para cambiar el orden. Los cambios aparecen al recargar la home una o dos veces.
+- **Entrevistas:** en el mismo panel. Se ordenan solas por número de episodio, con el más nuevo primero. El preview es opcional: sin él se ve la imagen de portada.
 - **Fotos de `/archivo`:** en la carpeta `archivo` de Cloudinary.
-- **`/estudio` y `/entrevistas`:** en el código, dentro de `app/(frontend)/`.
+- **`/estudio`:** en el código, dentro de `app/(frontend)/`.
 
 ## Comandos
 
