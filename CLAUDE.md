@@ -71,8 +71,18 @@ Payload manages only the home video grid. `/estudio` and `/entrevistas` keep the
 
 - **Config:** `payload.config.ts` (alias `@payload-config`), with the collections in `collections/`: `Videos` (`orderable`: drag the rows to set the grid order), `Media` (preview clips and posters) and `Users`. Read access is the default (logged-in only); the site reads through the Local API, which skips it.
 - **Environment:** `DATABASE_URL` (Neon Postgres), `PAYLOAD_SECRET` and `BLOB_READ_WRITE_TOKEN` (Vercel Blob), in `.env.local`. The build reads the database, so CI and Vercel need them too. Without the Blob token, uploads go to `media/` on disk (git-ignored).
+- **Per environment:** each one has its own Neon branch, and production has its own Blob store:
+
+  | Environment         | Neon branch | Blob store            |
+  | ------------------- | ----------- | --------------------- |
+  | Local and GitHub CI | `dev`       | shared test store     |
+  | Vercel Preview      | `preview`   | shared test store     |
+  | Vercel Production   | `main`      | `pasajero-production` |
+
+  Local and Preview share a store, so deleting or replacing a file in one can break the other. In Vercel Production, `BLOB_READ_WRITE_TOKEN` is a manual copy of `BLOB_PRODUCTION_READ_WRITE_TOKEN` (the name the store connection created, which the code does not read): if that token changes, update the copy and redeploy. Without it, the home videos fail with a 403.
+
 - **Reading:** `getVideos()` in `app/_lib/videos.ts` is a `"use cache"` function tagged `VIDEOS_TAG`. The `revalidateVideos` hook on `Videos` and `Media` revalidates the tag on every change. Scripts that write through the Local API must pass `context: { skipRevalidate: true }`, because `revalidateTag` throws outside Next. Create that object anew for each call: the storage plugin writes a flag on it, and a shared one makes later uploads be skipped silently.
-- **Schema changes:** `pnpm dev` pushes the schema to the Neon `dev` branch automatically. Never run `payload migrate` against that database. Production (`main` branch) only changes through `migrations/`.
+- **Schema changes:** `pnpm dev` pushes the schema to the Neon `dev` branch automatically. Never run `payload migrate` against that database. Production (`main` branch) and Preview (`preview` branch) only change through `migrations/`.
 - **Generated files:** don't edit `app/(payload)/`, `migrations/` or `payload-types.ts` by hand; ESLint and Prettier ignore them. The one exception is `export const instant = false` in the admin `page.tsx`, which opts the admin out of Next's instant navigation checks; keep it if you copy the template again. After adding a plugin or a custom admin component, run `pnpm payload generate:importmap`.
 
 ### Photo archive
