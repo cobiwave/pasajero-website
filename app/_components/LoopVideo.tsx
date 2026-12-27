@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 type LoopVideoProps = {
-	src: string;
+	/** Without it only the poster shows. */
+	src?: string;
 	poster?: string;
 	className?: string;
 };
@@ -22,7 +23,7 @@ export function LoopVideo({ src, poster, className }: LoopVideoProps) {
 
 	useEffect(() => {
 		const video = ref.current;
-		if (!video) return;
+		if (!video || !src) return;
 
 		const query = window.matchMedia(REDUCED_MOTION);
 		let inView = false;
@@ -47,7 +48,7 @@ export function LoopVideo({ src, poster, className }: LoopVideoProps) {
 			observer.disconnect();
 			query.removeEventListener("change", sync);
 		};
-	}, []);
+	}, [src]);
 
 	return (
 		<video
@@ -61,7 +62,7 @@ export function LoopVideo({ src, poster, className }: LoopVideoProps) {
 			aria-hidden="true"
 			tabIndex={-1}
 		>
-			<source src={src} type="video/mp4" />
+			{src && <source src={src} type="video/mp4" />}
 		</video>
 	);
 }

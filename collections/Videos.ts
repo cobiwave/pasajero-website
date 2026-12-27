@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { revalidateVideos } from "./revalidate-videos";
+import { revalidate, VIDEOS_TAG } from "./revalidate";
 
 /** The home grid. Drag the rows in the admin list to change the order. */
 export const Videos: CollectionConfig = {
@@ -11,8 +11,8 @@ export const Videos: CollectionConfig = {
 		defaultColumns: ["title", "youtubeId", "captionSize"],
 	},
 	hooks: {
-		afterChange: [revalidateVideos],
-		afterDelete: [revalidateVideos],
+		afterChange: [revalidate(VIDEOS_TAG)],
+		afterDelete: [revalidate(VIDEOS_TAG)],
 	},
 	fields: [
 		{ name: "title", label: "Título", type: "text", required: true },

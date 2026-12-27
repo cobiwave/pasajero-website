@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { buildConfig } from "payload";
+import { Episodes } from "./collections/Episodes";
 import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
 import { Videos } from "./collections/Videos";
@@ -14,7 +15,7 @@ export default buildConfig({
 		user: Users.slug,
 		importMap: { baseDir: dirname },
 	},
-	collections: [Videos, Media, Users],
+	collections: [Videos, Episodes, Media, Users],
 	secret: process.env.PAYLOAD_SECRET || "",
 	typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
 	db: postgresAdapter({

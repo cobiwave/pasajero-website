@@ -57,7 +57,7 @@ export function Works({
 			<div className={styles.showcases}>
 				{showcases.map((showcase) => (
 					<Showcase
-						key={showcase.heading}
+						key={`${showcase.eyebrow ?? ""}-${showcase.heading}`}
 						headingLevel={showcaseHeadingLevel}
 						{...showcase}
 					/>

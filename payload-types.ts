@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     videos: Video;
+    episodes: Episode;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -78,6 +79,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     videos: VideosSelect<false> | VideosSelect<true>;
+    episodes: EpisodesSelect<false> | EpisodesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -159,6 +161,30 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "episodes".
+ */
+export interface Episode {
+  id: number;
+  /**
+   * Define el orden: el más alto aparece primero.
+   */
+  number: number;
+  guest: string;
+  description: string;
+  /**
+   * Lo que va después de «v=» en la URL del video.
+   */
+  youtubeId: string;
+  poster: number | Media;
+  /**
+   * Opcional: sin preview se ve la imagen de portada.
+   */
+  preview?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -210,6 +236,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'videos';
         value: number | Video;
+      } | null)
+    | ({
+        relationTo: 'episodes';
+        value: number | Episode;
       } | null)
     | ({
         relationTo: 'media';
@@ -272,6 +302,20 @@ export interface VideosSelect<T extends boolean = true> {
   preview?: T;
   poster?: T;
   captionSize?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "episodes_select".
+ */
+export interface EpisodesSelect<T extends boolean = true> {
+  number?: T;
+  guest?: T;
+  description?: T;
+  youtubeId?: T;
+  poster?: T;
+  preview?: T;
   updatedAt?: T;
   createdAt?: T;
 }
