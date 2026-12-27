@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PASAJERO STUDIO
 
-## Getting Started
+Sitio web de PASAJERO STUDIO: https://www.pasajero.studio
 
-First, run the development server:
+Está hecho con Next.js y React. Los videos de la home se administran con [Payload CMS](https://payloadcms.com), que guarda los datos en Neon (Postgres) y los archivos en Vercel Blob. Las fotos de `/archivo` vienen de Cloudinary.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Empezar
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Necesitas Node 26.15.1 (la versión está en `.nvmrc`) y pnpm.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Crea un archivo `.env.local` con las variables de la sección siguiente.
+2. Instala y arranca:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   nvm use
+   pnpm install
+   pnpm dev
+   ```
 
-## Learn More
+3. Abre http://localhost:3000. El panel está en http://localhost:3000/admin.
 
-To learn more about Next.js, take a look at the following resources:
+## Variables de entorno
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable                | Para qué sirve                              |
+| ----------------------- | ------------------------------------------- |
+| `DATABASE_URL`          | Conexión a Neon; en local, la rama `dev`    |
+| `PAYLOAD_SECRET`        | Firma las sesiones de `/admin`              |
+| `BLOB_READ_WRITE_TOKEN` | Acceso al Blob con los videos y pósters     |
+| `CLOUDINARY_CLOUD_NAME` | Cuenta de Cloudinary con las fotos          |
+| `CLOUDINARY_API_KEY`    | Clave de Cloudinary                         |
+| `CLOUDINARY_API_SECRET` | Clave secreta de Cloudinary y de su webhook |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No uses en local los valores de producción: lo que cambies probando cambiaría también el sitio publicado.
 
-## Deploy on Vercel
+## Editar el contenido
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Videos de la home:** en https://www.pasajero.studio/admin, sin tocar código. Arrastra las filas para cambiar el orden. Los cambios aparecen al recargar la home una o dos veces.
+- **Fotos de `/archivo`:** en la carpeta `archivo` de Cloudinary.
+- **`/estudio` y `/entrevistas`:** en el código, dentro de `app/(frontend)/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Comandos
+
+| Comando                                | Qué hace                                     |
+| -------------------------------------- | -------------------------------------------- |
+| `pnpm dev`                             | Arranca el sitio en local                    |
+| `pnpm build`                           | Crea la versión de producción                |
+| `pnpm lint`                            | Revisa el código                             |
+| `pnpm payload generate:types`          | Actualiza los tipos al cambiar una colección |
+| `pnpm payload migrate:create <nombre>` | Crea la migración de un cambio en los campos |
+
+## Publicar
+
+1. Crea una rama y abre un PR hacia `main`. Vercel genera un sitio de prueba para cada PR.
+2. Al hacer el merge, Vercel publica el sitio. El build (`pnpm run ci`) aplica antes las migraciones pendientes.
+
+Si cambias los campos de una colección, incluye su migración en el mismo PR.
+
+Los commits siguen [Conventional Commits](https://www.conventionalcommits.org). La arquitectura y las convenciones del código están en [CLAUDE.md](CLAUDE.md).
