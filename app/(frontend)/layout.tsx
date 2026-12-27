@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-import { SiteHeader } from "./_components/SiteHeader";
-import { SmoothScroll } from "./_components/SmoothScroll";
-import { neueHaasDisplay } from "./fonts/neue-haas-display";
-import "./globals.css";
-
-/*
-  Dev-only. NODE_ENV is inlined at build time, so in production this ternary
-  folds to `() => null` and the import() is dropped — the overlay's JS and CSS
-  never reach the production bundle.
-*/
-const GridOverlay =
-	process.env.NODE_ENV === "development"
-		? dynamic(() =>
-				import("./_components/GridOverlay").then((m) => m.GridOverlay),
-			)
-		: () => null;
+import { GridOverlayLoader } from "@/app/_components/GridOverlayLoader";
+import { SiteHeader } from "@/app/_components/SiteHeader";
+import { SmoothScroll } from "@/app/_components/SmoothScroll";
+import { neueHaasDisplay } from "@/app/fonts/neue-haas-display";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
 	title: "PASAJERO STUDIO",
@@ -43,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 				<SmoothScroll />
 				<SiteHeader />
 				{children}
-				<GridOverlay />
+				<GridOverlayLoader />
 			</body>
 		</html>
 	);

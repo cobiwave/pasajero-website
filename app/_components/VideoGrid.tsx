@@ -23,7 +23,7 @@ export type VideoPreview = {
 	captionSize?: CaptionSize;
 	/** YouTube video ID (the `v=` value in a watch URL) the preview links to. */
 	youtubeId: string;
-	/** Short muted .mp4 loop under /public. */
+	/** URL of a short muted .mp4 loop. */
 	src: string;
 	poster?: string;
 };
