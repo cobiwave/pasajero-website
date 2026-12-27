@@ -212,8 +212,10 @@ video {
 /*
   Sections animated with useMotion (app/_lib/motion.ts) start hidden so the
   server-rendered HTML doesn't flash in its final state before hydration;
-  useMotion reveals them. A <noscript> rule in layout.tsx shows them without JS.
+  useMotion reveals them. Only when scripting is on, so they show without JS.
 */
-:where([data-reveal]) {
-	visibility: hidden;
+@media (scripting: enabled) {
+	:where([data-reveal]) {
+		visibility: hidden;
+	}
 }
